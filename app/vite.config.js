@@ -6,6 +6,7 @@ import react from "@vitejs/plugin-react"
 const PUBLIC_PATHS = [
   { path: "/", priority: "1.0" },
   { path: "/catalogo", priority: "0.9" },
+  { path: "/contacto", priority: "0.7" },
 ]
 
 function robotsFile(siteUrl) {

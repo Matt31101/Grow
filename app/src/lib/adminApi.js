@@ -40,6 +40,7 @@ function toRow(product) {
     price: product.price,
     stock_status: product.stockStatus,
     specs: product.specs,
+    images: product.images || [],
     description: product.description,
     is_featured: product.isFeatured,
     is_active: product.isActive,

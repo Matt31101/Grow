@@ -31,6 +31,7 @@ const emptyForm = {
   highlight: "",
   description: "",
   specsText: "",
+  imagesText: "",
   isFeatured: false,
   isActive: true,
 }
@@ -82,6 +83,7 @@ export default function AdminProductsPage() {
       highlight: row.highlight || "",
       description: row.description,
       specsText: specsToText(row.specs),
+      imagesText: (row.images || []).join("\n"),
       isFeatured: row.is_featured,
       isActive: row.is_active,
     })
@@ -106,6 +108,10 @@ export default function AdminProductsPage() {
       slug: editing.slug.trim() ? slugify(editing.slug) : slugify(editing.name),
       price,
       specs: parseSpecs(editing.specsText),
+      images: editing.imagesText
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean),
     }
     setSaving(true)
     setFormError(null)
@@ -262,6 +268,15 @@ export default function AdminProductsPage() {
               value={editing.description}
               onChange={(e) => setField("description", e.target.value)}
               required
+            />
+          </label>
+          <label className="admin-products__area">
+            URLs de imágenes (una por línea, opcional)
+            <textarea
+              rows="3"
+              value={editing.imagesText}
+              placeholder="https://…supabase.co/storage/v1/object/public/products/carpa-01.webp"
+              onChange={(e) => setField("imagesText", e.target.value)}
             />
           </label>
           <label className="admin-products__area">
