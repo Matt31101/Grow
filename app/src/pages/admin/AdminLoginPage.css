@@ -1,0 +1,77 @@
+.admin-login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: var(--dark);
+}
+
+.admin-login__card {
+  width: min(400px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px 28px;
+  background: var(--paper);
+  border-radius: var(--radius);
+}
+
+.admin-login__title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.admin-login__field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.admin-login__field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.admin-login__error {
+  font-size: 13px;
+  color: var(--danger);
+}
+
+.admin-login__cta {
+  min-height: 48px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--brand);
+  border-radius: 999px;
+  transition: background var(--dur-fast) var(--ease);
+}
+
+.admin-login__cta:hover {
+  background: var(--brand-2);
+}
+
+.admin-login__cta:disabled {
+  opacity: 0.6;
+}
+
+.admin-login__back {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
