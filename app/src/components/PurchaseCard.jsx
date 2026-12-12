@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { siteConfig } from "../lib/siteConfig"
 import { formatPrice } from "../lib/format"
+import { createInquiry } from "../lib/inquiriesApi"
 import "./PurchaseCard.css"
 
 const stockText = {
@@ -17,6 +18,8 @@ const stockText = {
 export default function PurchaseCard({ product }) {
   const [quantity, setQuantity] = useState(1)
   const [form, setForm] = useState({ name: "", phone: "", message: "" })
+  const [saveState, setSaveState] = useState(null) // null | "ok" | "error"
+  const [sending, setSending] = useState(false)
 
   const isOut = product.stockStatus === "agotado"
   const isLow = product.stockStatus === "bajo_stock"
@@ -32,6 +35,27 @@ export default function PurchaseCard({ product }) {
     const extra = form.message.trim() ? ` ${form.message.trim()}` : ""
     const who = parts.length > 0 ? ` (${parts.join(", ")})` : ""
     return `${intro}${qty}${extra}${who}`
+  }
+
+  async function handleSubmit(event) {
+    event.preventDefault()
+    if (sending) return
+    setSending(true)
+    try {
+      await createInquiry({
+        productId: product.id,
+        name: form.name.trim() || "sin nombre",
+        phone: form.phone.trim() || "sin teléfono",
+        message: form.message.trim(),
+        quantity,
+      })
+      setSaveState("ok")
+    } catch {
+      // Sin Supabase o con error, igual abre WhatsApp: la consulta no se pierde
+      setSaveState("error")
+    }
+    window.open(waHref, "_blank", "noopener")
+    setSending(false)
   }
 
   const waHref = `https://wa.me/${siteConfig.whatsapp.number}?text=${encodeURIComponent(buildMessage())}`
@@ -72,7 +96,7 @@ export default function PurchaseCard({ product }) {
         </div>
       </div>
 
-      <form className="purchase__form" onSubmit={(event) => event.preventDefault()}>
+      <form className="purchase__form" onSubmit={handleSubmit}>
         <div>
           <label htmlFor="f-name">Nombre</label>
           <input
@@ -107,16 +131,21 @@ export default function PurchaseCard({ product }) {
         </div>
       </form>
 
-      <a
-        className={`purchase__cta ${isOut ? "purchase__cta--reposition" : ""}`}
-        href={waHref}
-        target="_blank"
-        rel="noreferrer"
-      >
-        {isOut ? "Consultar por reposición" : "Consultar stock por WhatsApp"}
-      </a>
+      <button className="purchase__cta" type="submit" disabled={sending}>
+        {sending
+          ? "Enviando…"
+          : isOut
+            ? "Consultar por reposición"
+            : "Consultar stock por WhatsApp"}
+      </button>
 
-      <p className="purchase__note">Respuesta &lt; 24 h</p>
+      <p className="purchase__note" aria-live="polite">
+        {saveState === "ok"
+          ? "Consulta registrada y WhatsApp abierto."
+          : saveState === "error"
+            ? "No pudimos registrarla en el sistema, pero WhatsApp quedó abierto."
+            : "Respuesta < 24 h"}
+      </p>
       <p className="purchase__seal">✓ Stock verificado hoy</p>
     </aside>
   )

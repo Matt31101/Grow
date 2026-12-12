@@ -4,7 +4,11 @@ Memoria de trabajo del proyecto. Se actualiza al cerrar cada etapa. No reemplaza
 
 ## Estado actual
 
-- **Etapa:** 4 de 8 cerrada — detalle de producto completo (commit `etapa-04`, verificado con `git log`).
+- **Etapa:** 5 de 8 cerrada — backend Supabase aplicado y frontend conectado.
+- **Supabase:** proyecto `grow-cultivo` (`bqyntbaojgrfxoafivsr`, sa-east-1, D-19). Migraciones `init_schema_rls` + `add_products_highlight` + `seed_catalog` aplicadas vía MCP. La organización quedó al límite de 2 proyectos gratis: el prototipo inmobiliario está pausado (datos conservados).
+- **Datos:** el catálogo lee de Supabase (verificado en la pestaña); `productsApi` async con fallback a `fallbackContent.js` si no hay env o falla (D-10). `filterProducts` es puro sobre la lista cargada.
+- **Consultas:** el formulario del detalle guarda en `inquiries` con `status='nueva'` forzado por la base (probado E2E) y además abre WhatsApp; si Supabase no está, la consulta no se pierde (abre WhatsApp igual).
+- **Seguridad verificada:** anon lee `categories`/`products` activos y no puede leer `inquiries` (401); admin pendiente de login (etapa-06).
 - **Rutas:** `/`, `/catalogo` y `/catalogo/:slug` (lazy, con ScrollToTop). Recarga directa y 404 de slug resueltos.
 - **Detalle:** galería propia (miniaturas + contador + lightbox accesible), velo y CTA de reposición en `agotado`, ficha técnica 2 columnas, "Cómo se usa" por fase, tarjeta de asesor, relacionados con completado a 3, PurchaseCard sticky (precio, cantidad 1–10, formulario que arma el mensaje de WhatsApp con producto y cantidad, sello "Stock verificado hoy") y barra fija móvil con `safe-area-inset-bottom`.
 - **Galería/carousel propios (D-17):** los componentes de React Bits equivalentes piden gsap/hugeicons; los reemplazos no suman dependencias.
@@ -34,6 +38,12 @@ Memoria de trabajo del proyecto. Se actualiza al cerrar cada etapa. No reemplaza
 
 ## Trampas conocidas (aprendidas en proyectos anteriores)
 
+- El caché de transformación de Vite HMR puede quedar stale tras edits parciales: sintoma de archivos "viejos" servidos aunque el disco esté bien. Fix confiable: reescribir el archivo completo o reiniciar el dev server.
+- Cambiar `.env.local` reinicia el server de Vite solo (esperar el reload).
+- `window.open` sin gesto de usuario puede ser bloqueado; el formulario de compra abre WhatsApp tras guardar: si el popup no abre, la consulta igual quedó en la base (mensaje aria-live informa).
+- `list_tables` reporta conteos aproximados; verificar filas con `execute_sql`.
+- Supabase free tier: máximo 2 proyectos por organización; `pause_project` no borra datos.
+- El seed falla entero si una columna no existe: revisar el error 42703 y aplicar la migración de esquema antes de re-seedear.
 - `Particles` (React Bits): con `alphaParticles` las partículas quedan casi invisibles sobre fondo oscuro; no usarlo en este tema. Se auto-pausa fuera de viewport (IntersectionObserver + visibilitychange) — no hace falta envolverlo.
 - `ScrollExpand`: en modo interno (`useWindowScroll` false) el track colapsa a 0 si el contenedor no tiene altura explícita. Usar `useWindowScroll` (D-14).
 - Un espacio normal al final de un `<span>` inline-block colapsa y pega las palabras ("TODOCULTIVO"); usar `&nbsp;` dentro del span.
@@ -48,4 +58,4 @@ Memoria de trabajo del proyecto. Se actualiza al cerrar cada etapa. No reemplaza
 
 ## Próximo paso sugerido
 
-Crear `specs/etapa-05-supabase-schema-rls`: migraciones de `categories`, `products` e `inquiries` con RLS, seed con el catálogo de maqueta, y swap de `productsApi` a Supabase (misma firma). El formulario de compra pasa a guardar consultas con `status='nueva'`. Requiere crear el proyecto Supabase (MCP supabase ya está configurado a nivel de usuario).
+Crear `specs/etapa-06-admin-crud`: login de admin (`app_metadata.role = 'admin'`), `AdminGate`, CRUD de productos y categorías, cambio de stock con un click y gestión de consultas (`nueva` → `contactada` → `cerrada`). Recordar la trampa: cambio de rol exige re-login para refrescar el JWT.

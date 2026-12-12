@@ -1,6 +1,6 @@
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import ProductCard from "../components/ProductCard"
-import { filterProducts, getFilterOptions, listCategories } from "../lib/productsApi"
+import { filterProducts, getFilterOptions, listCategories, listProducts } from "../lib/productsApi"
 import "./CatalogoPage.css"
 
 /** Un grupo de filtros como chips con borde; un activo por tipo. */
@@ -35,15 +35,34 @@ function FilterGroup({ name, label, options, value, onChange }) {
 
 export default function CatalogoPage() {
   const [filters, setFilters] = useState({ category: null, use: null, level: null, stock: null })
+  const [categories, setCategories] = useState([])
+  const [products, setProducts] = useState([])
+  const [status, setStatus] = useState("loading")
 
-  const categories = listCategories()
-  const categoryById = useMemo(
-    () => new Map(categories.map((c) => [c.id, c])),
-    [categories],
-  )
-  const results = useMemo(() => filterProducts(filters), [filters])
+  useEffect(() => {
+    let active = true
+    Promise.all([listCategories(), listProducts()]).then(([cats, prods]) => {
+      if (!active) return
+      setCategories(cats)
+      setProducts(prods)
+      setStatus("ready")
+    })
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const results = useMemo(() => {
+    if (status !== "ready") return []
+    // los chips usan slug; el modelo usa category_id
+    const resolved = { ...filters }
+    if (filters.category) {
+      resolved.category = categories.find((c) => c.slug === filters.category)?.id || "__ninguna__"
+    }
+    return filterProducts(products, resolved)
+  }, [products, categories, filters, status])
+
   const options = getFilterOptions()
-
   const anyFilter = Object.values(filters).some(Boolean)
   const setFilter = (name, value) => setFilters((prev) => ({ ...prev, [name]: value }))
   const clearFilters = () => setFilters({ category: null, use: null, level: null, stock: null })
@@ -56,8 +75,9 @@ export default function CatalogoPage() {
           Lo que realmente usamos y <em>recomendamos</em>.
         </h1>
         <p className="catalogo__note">
-          {results.length} {results.length === 1 ? "producto" : "productos"} en catálogo.
-          Cualquier duda de armado: WhatsApp y te asesoramos.
+          {status === "ready"
+            ? `${results.length} ${results.length === 1 ? "producto" : "productos"} en catálogo. Cualquier duda de armado: WhatsApp y te asesoramos.`
+            : "Cargando catálogo…"}
         </p>
       </header>
 
@@ -97,13 +117,17 @@ export default function CatalogoPage() {
         ) : null}
       </div>
 
-      {results.length > 0 ? (
+      {status !== "ready" ? (
+        <p className="catalogo__status container" aria-live="polite">
+          Cargando catálogo…
+        </p>
+      ) : results.length > 0 ? (
         <ul className="catalogo__grid container">
           {results.map((product) => (
             <li key={product.id}>
               <ProductCard
                 product={product}
-                category={categoryById.get(product.categoryId)}
+                category={categories.find((c) => c.id === product.categoryId)}
               />
             </li>
           ))}

@@ -1,4 +1,5 @@
 import { Link, useParams } from "react-router-dom"
+import { useEffect, useState } from "react"
 import ProductGallery from "../components/ProductGallery"
 import PurchaseCard from "../components/PurchaseCard"
 import AdvisorCard from "../components/AdvisorCard"
@@ -47,9 +48,40 @@ const howToByUse = {
 
 export default function ProductoPage() {
   const { slug } = useParams()
-  const product = findProductBySlug(slug)
+  const [state, setState] = useState({ status: "loading", product: null, related: [], categories: [] })
 
-  if (!product) {
+  useEffect(() => {
+    let active = true
+    setState({ status: "loading", product: null, related: [], categories: [] })
+
+    findProductBySlug(slug).then((product) => {
+      if (!active) return
+      if (!product) {
+        setState({ status: "notfound", product: null, related: [], categories: [] })
+        return
+      }
+      Promise.all([listCategories(), relatedProducts(product)]).then(([categories, related]) => {
+        if (!active) return
+        setState({ status: "ready", product, related: related || [], categories })
+      })
+    })
+
+    return () => {
+      active = false
+    }
+  }, [slug])
+
+  if (state.status === "loading") {
+    return (
+      <div className="producto">
+        <p className="catalogo__status container" aria-live="polite">
+          Cargando producto…
+        </p>
+      </div>
+    )
+  }
+
+  if (state.status === "notfound" || !state.product) {
     return (
       <div className="producto producto--empty">
         <p className="eyebrow">404</p>
@@ -61,10 +93,14 @@ export default function ProductoPage() {
     )
   }
 
-  const category = listCategories().find((c) => c.id === product.categoryId)
-  const images = productImages(category?.slug, product.brand)
+  const product = state.product
+  const category = state.categories.find((c) => c.id === product.categoryId) || null
+  const images =
+    product.images && product.images.length > 0
+      ? product.images
+      : productImages(category?.slug, product.brand)
   const isOut = product.stockStatus === "agotado"
-  const related = relatedProducts(product)
+  const related = state.related
 
   return (
     <div className="producto">
@@ -84,7 +120,7 @@ export default function ProductoPage() {
             <ul className="producto__chips">
               <li>{useLabels[product.use]}</li>
               <li>{levelLabels[product.level]}</li>
-              <li>{product.highlight}</li>
+              {product.highlight ? <li>{product.highlight}</li> : null}
               {isOut ? <li className="producto__chips-out">Agotado</li> : null}
             </ul>
           </header>
@@ -134,7 +170,7 @@ export default function ProductoPage() {
                 <li key={p.id}>
                   <ProductCard
                     product={p}
-                    category={listCategories().find((c) => c.id === p.categoryId)}
+                    category={state.categories.find((c) => c.id === p.categoryId) || null}
                   />
                 </li>
               ))}
