@@ -35,7 +35,7 @@
   text-transform: uppercase;
   border: 1px solid rgba(26, 92, 56, 0.35);
   border-radius: 999px;
-  color: var(--brand);
+  color: var(--sage);
 }
 
 .purchase__stock::before {
@@ -44,7 +44,7 @@
   height: 6px;
   margin-right: 6px;
   border-radius: 50%;
-  background: var(--brand-2);
+  background: var(--sage);
 }
 
 .purchase__stock--low {
@@ -162,7 +162,7 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--ink);
+  color: var(--dark);
   background: var(--brand);
   border-radius: 999px;
   transition: background var(--dur-fast) var(--ease);
@@ -190,6 +190,6 @@
   font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--brand);
+  color: var(--sage);
   text-align: center;
 }

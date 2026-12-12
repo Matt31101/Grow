@@ -15,7 +15,7 @@
 
 .admin-inquiries__notice {
   font-size: 13px;
-  color: var(--brand);
+  color: var(--sage);
 }
 
 .admin-inquiries__status {
@@ -114,7 +114,7 @@
 
 .admin-inquiries__status--contactada {
   border-color: rgba(26, 92, 56, 0.35);
-  color: var(--brand);
+  color: var(--sage);
 }
 
 .admin-inquiries__done {

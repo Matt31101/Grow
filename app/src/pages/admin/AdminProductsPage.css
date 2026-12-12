@@ -15,7 +15,7 @@
 
 .admin-products__notice {
   font-size: 13px;
-  color: var(--brand);
+  color: var(--sage);
 }
 
 .admin-products__subtitle {
@@ -31,7 +31,7 @@
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
-  color: var(--ink);
+  color: var(--dark);
   background: var(--brand);
   border-radius: 999px;
   transition: background var(--dur-fast) var(--ease);

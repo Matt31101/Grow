@@ -88,7 +88,7 @@ a.contacto__link:hover {
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
-  color: var(--bg);
+  color: var(--dark);
   background: var(--brand-2);
   border-radius: 999px;
   transition: background var(--dur-fast) var(--ease);

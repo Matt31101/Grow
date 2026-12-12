@@ -177,7 +177,7 @@
   text-transform: uppercase;
   text-decoration: none;
   color: var(--dark);
-  background: var(--bg);
+  background: var(--sage);
   border-radius: 999px;
   transition: background var(--dur-fast) var(--ease);
 }
@@ -244,13 +244,13 @@
   text-transform: uppercase;
   text-decoration: none;
   color: var(--dark);
-  background: var(--bg);
+  background: var(--sage);
   border-radius: 999px;
   transition: background var(--dur-fast) var(--ease);
 }
 
 .club__cta:hover {
-  background: var(--amber);
+  background: var(--ink);
 }
 
 .club__lanyard {

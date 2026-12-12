@@ -15,7 +15,12 @@
 }
 
 .product-card--out {
-  opacity: 0.6;
+  opacity: 1;
+}
+
+.product-card--out .product-card__media img {
+  opacity: 0.55;
+  filter: saturate(0.7);
 }
 
 .product-card__media {
@@ -81,7 +86,7 @@
 
 .product-card__stock--disponible {
   border-color: rgba(26, 92, 56, 0.35);
-  color: var(--brand);
+  color: var(--sage);
 }
 
 .product-card__stock--disponible::before {
@@ -90,7 +95,7 @@
   height: 6px;
   margin-right: 6px;
   border-radius: 50%;
-  background: var(--brand-2);
+  background: var(--sage);
 }
 
 .product-card__stock--bajo {
