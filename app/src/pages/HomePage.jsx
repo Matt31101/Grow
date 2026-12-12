@@ -9,7 +9,6 @@ import { whatsappUrl } from "../lib/siteConfig"
 import { useDocumentTitle } from "../lib/useDocumentTitle"
 import Particles from "../components/reactbits/Particles/Particles"
 import { siteConfig } from "../lib/siteConfig"
-import leafReflection from "../assets/leaf-reflection.avif"
 import "./HomePage.css"
 
 const Lanyard = lazy(() => import("../components/reactbits/Lanyard/Lanyard"))
@@ -28,7 +27,7 @@ export default function HomePage() {
     "@type": "Store",
     name: "GROW",
     description: "Grow shop de cultivo de interior en Uruguay",
-    url: "https://grow.uy/",
+    url: siteConfig.siteUrl,
     areaServed: "Uruguay",
   }
 
@@ -66,30 +65,30 @@ export default function HomePage() {
         action={<RotatingBadge to="/catalogo" label="Ver kits">Ver kits</RotatingBadge>}
       />
 
-      {/* 05 — Cosechar: cierre simple y estético */}
-      <section className="chapter chapter--harvest" id="cosechar" aria-label="Capítulo 05 — Cosechar">
+      {/* 05 — Cosechar: su propio fondo de pantalla (close-up de la planta) */}
+      <section className="chapter chapter--harvest chapter--wallpaper" id="cosechar" aria-label="Capítulo 05 — Cosechar">
+        <div className="chapter__bg" aria-hidden="true">
+          <div className="plant-wallpaper plant-wallpaper--closeup" />
+        </div>
+        <div className="chapter__scrim" aria-hidden="true" />
+
         <div className="chapter__inner">
           <p className="eyebrow eyebrow--dark chapter__label">04 — Cosechar</p>
           <StatementReveal className="chapter__statement chapter__statement--harvest">
             Menos del *1%* de las semillas llega a cosecha.
           </StatementReveal>
           <p className="chapter__text">Y las que llegan, valen el viaje.</p>
-
-          <figure className="cosecha-photo">
-            <img
-              src={leafReflection}
-              alt="Hoja de cannabis sobre fondo negro con reflejo"
-              loading="lazy"
-              width="1600"
-              height="900"
-            />
-            <figcaption>El momento que empezó con una semilla.</figcaption>
-          </figure>
+          <RotatingBadge to="/catalogo" label="Ver catálogo">Ver catálogo</RotatingBadge>
         </div>
       </section>
 
-      {/* El club: credencial 3D (Lanyard de React Bits, carga solo al verlo) */}
-      <section className="club" aria-label="El club GROW">
+      {/* El club: fondo de la hoja con reflejo + credencial 3D sobre la textura de hojas */}
+      <section className="club club--wallpaper" aria-label="El club GROW">
+        <div className="chapter__bg" aria-hidden="true">
+          <div className="plant-wallpaper plant-wallpaper--leaf" />
+        </div>
+        <div className="chapter__scrim" aria-hidden="true" />
+
         <div className="club__inner">
           <div className="club__copy">
             <p className="eyebrow eyebrow--dark">El club GROW</p>

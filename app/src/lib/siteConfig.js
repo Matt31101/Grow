@@ -9,6 +9,7 @@ export const siteConfig = {
   country: "Uruguay",
   locale: "es-UY",
   currency: "UYU",
+  siteUrl: "https://grow.uy", // dominio placeholder (D-02): actualizar con el real
   whatsapp: {
     number: "59899123456", // solo dígitos, formato internacional, placeholder
     defaultMessage: "Hola, quiero asesoramiento para mi cultivo.",

@@ -122,10 +122,34 @@
   margin-top: 16px;
 }
 
-/* Capítulo cosechar: statement arriba, imagen enmarcada debajo */
+/* Fondos de pantalla por sección (D-28): cada foto del cliente es el
+   wallpaper de su capítulo. El .chapter__bg ya trae posición absoluta. */
+.plant-wallpaper {
+  width: 100%;
+  height: 100%;
+}
+
+.plant-wallpaper--closeup {
+  background: url("../assets/plant-closeup.avif") center / cover no-repeat;
+}
+
+.plant-wallpaper--leaf {
+  background: url("../assets/leaf-reflection.avif") center / cover no-repeat;
+}
+
+/* El club: sobre su propio wallpaper */
+.club--wallpaper .club__inner {
+  position: relative;
+  z-index: 2;
+}
+
+.club--wallpaper .chapter__bg {
+  z-index: 0;
+}
+
+/* Cosechar: statement + badge arriba */
 .chapter--harvest {
-  gap: 48px;
-  padding-bottom: 0;
+  padding-bottom: 96px;
 }
 
 /* Mundo práctico (sobre el fondo oscuro global) */
@@ -262,7 +286,7 @@
   border-radius: var(--radius);
   overflow: hidden;
   border: 1px solid var(--line-dark);
-  background: var(--dark) url("../assets/plant-closeup.avif") center / cover no-repeat;
+  background: var(--dark) url("../assets/leaves-texture.webp") center / cover no-repeat;
 }
 
 .club__lanyard::before {
