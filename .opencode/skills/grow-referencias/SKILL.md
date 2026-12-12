@@ -34,8 +34,14 @@ Del reel `https://www.instagram.com/p/DguY9gkTHXI/` (sitio "Corn Revolution" de 
 - **Nunca escribir el código de memoria.** Descargar de `https://reactbits.dev/r/<Nombre>-JS-CSS.json` (campo `files[].content`) e índice en `https://reactbits.dev/r/registry.json`.
 - reactbits.dev es una SPA: ruta inventada devuelve HTTP 200 con HTML. Validar JSON antes de usar.
 - Leer las props reales en el archivo descargado. No inventar props.
-- Dependencias de los componentes (`motion`, `gsap`, `@gsap/react`, `ogl`): justificar y pedir autorización antes de instalar.
+- Dependencias de los componentes (`motion`, `gsap`, `@gsap/react`, `ogl`): justificar y pedir autorización antes de instalar. `three` ya está autorizado e instalado (D-20) para piezas 3D.
 - Máximo 2–3 animaciones por pantalla; nada de animaciones en párrafos, precios ni datos críticos.
+
+## Piezas 3D y escena scroll (aprobadas en GROW)
+
+- **`Lanyard`** (three): la credencial 3D del club en la home — caras generadas en runtime con canvas (`lib/credentialArt.js`). Chunk lazy + `useInView`: un solo modelo 3D por página y solo cuando entra al viewport.
+- Otros modelos 3D del registro que usan three: `BlobCursor`, `Hyperspeed`, `ColorBends`, `PaperCrumple` (evaluar uno por vez).
+- **`PlantScene`** (propio, sin deps): escena scroll por etapas con scroll-driven animations de CSS (`view-timeline` + `animation-range`). Es el patrón de referencia para cualquier escena futura por etapas (ver D-21 en `docs/DECISIONES.md`). Regla clave de SVG: las animaciones CSS transform van en un `<g>` interno; el `<g>` externo conserva el transform de atributo (CSS transform sobrescribe el atributo).
 
 ## Prohibido
 

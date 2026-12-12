@@ -1,7 +1,14 @@
+import { lazy, Suspense, useRef } from "react"
 import { Link } from "react-router-dom"
 import SceneChapter from "../components/SceneChapter"
 import RotatingBadge from "../components/RotatingBadge"
 import StatementReveal from "../components/StatementReveal"
+import PlantScene from "../components/plant/PlantScene"
+import { useInView } from "../lib/useInView"
+import { credentialFront, credentialBack, credentialStrap } from "../lib/credentialArt"
+import { whatsappUrl } from "../lib/siteConfig"
+
+const Lanyard = lazy(() => import("../components/reactbits/Lanyard/Lanyard"))
 import { useDocumentTitle } from "../lib/useDocumentTitle"
 import Particles from "../components/reactbits/Particles/Particles"
 import ScrollExpand from "../components/reactbits/ScrollExpand/ScrollExpand"
@@ -28,6 +35,9 @@ const cosechaSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="2100" height=
 const cosechaSrc = `data:image/svg+xml,${encodeURIComponent(cosechaSvg)}`
 
 export default function HomePage() {
+  const lanyardRef = useRef(null)
+  const lanyardVisible = useInView(lanyardRef)
+
   useDocumentTitle(
     "GROW | Grow shop de cultivo en Uruguay",
     "Grow shop de cultivo de interior: semillas, fertilizantes, iluminación, carpas y riego, asesorado por gente que cultiva. Consultá por WhatsApp.",
@@ -72,57 +82,11 @@ export default function HomePage() {
         }
       />
 
-      {/* 01 — Germinar */}
-      <SceneChapter
-        id="germinar"
-        index="01"
-        label="Germinar"
-        statement="Todo nace en el *sustrato*."
-        text="Tierra viva, bandejas y el kit de arranque que usamos nosotros: germinación sin drama y calendario de riego desde el día uno."
-        action={<RotatingBadge to="/catalogo" label="Kit de arranque">Kit de arranque</RotatingBadge>}
-        background={<div className="chapter__gradient chapter__gradient--sage" />}
-      />
+      {/* 01–04 — La planta se construye al bajar (raíces → tallo → hojas → cogollo) */}
+      <PlantScene />
 
-      {/* 02 — Vegetar */}
-      <SceneChapter
-        id="vegetar"
-        index="02"
-        label="Vegetar"
-        statement="La luz es la *receta*."
-        text="LED con espectro y ciclo por fase: 18 horas de luz, 6 de oscuridad, y el consumo bien medido en la factura."
-        action={<RotatingBadge to="/catalogo" label="Ver iluminación">Ver iluminación</RotatingBadge>}
-        background={<div className="chapter__gradient chapter__gradient--light" />}
-      />
-
-      {/* 03 — Florecer */}
-      <SceneChapter
-        id="florecer"
-        index="03"
-        label="Florecer"
-        statement="Acá se define la *cosecha*."
-        text="Nutrición de floración, extracción de aire y control de humedad. El último tramo es donde se gana o se pierde el cultivo."
-        action={<RotatingBadge to="/catalogo" label="Nutrición y aire">Nutrición y aire</RotatingBadge>}
-        background={
-          <Particles
-            particleCount={140}
-            particleSpread={12}
-            speed={0.16}
-            particleColors={["#d99a3d", "#e0731c", "#cfe0d2"]}
-            particleBaseSize={80}
-            sizeRandomness={1.3}
-            glow={0.7}
-            twinkle={0.5}
-            drift="up"
-            driftSpeed={0.8}
-            moveParticlesOnHover={false}
-            clickBurst={false}
-            disableRotation
-          />
-        }
-      />
-
-      {/* 04 — Cosechar: imagen a sangre que se expande al scrollear */}
-      <section className="chapter chapter--harvest" id="cosechar" aria-label="Capítulo 04 — Cosechar">
+      {/* 05 — Cosechar: imagen a sangre que se expande al scrollear */}
+      <section className="chapter chapter--harvest" id="cosechar" aria-label="Capítulo 05 — Cosechar">
         <div className="chapter__inner">
           <p className="eyebrow eyebrow--dark chapter__label">04 — Cosechar</p>
           <StatementReveal className="chapter__statement chapter__statement--harvest">
@@ -148,6 +112,46 @@ export default function HomePage() {
           tint="rgba(246, 245, 239, 0.4)"
           opacity={0.8}
         />
+      </section>
+
+      {/* El club: credencial 3D (Lanyard de React Bits, carga solo al verlo) */}
+      <section className="club" aria-label="El club GROW">
+        <div className="club__inner">
+          <div className="club__copy">
+            <p className="eyebrow eyebrow--dark">El club GROW</p>
+            <h2 className="club__title">
+              Tu credencial de <em>cultivador</em>.
+            </h2>
+            <p className="club__note">
+              Arrastrala, lanzala, girala. La credencial 3D es nuestra promesa:
+              asesoramiento de verdad para tu cultivo, de la semilla a la cosecha.
+            </p>
+            <a
+              className="club__cta"
+              href={whatsappUrl()}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Pedir la mía por WhatsApp
+            </a>
+          </div>
+          <div className="club__lanyard" ref={lanyardRef}>
+            {lanyardVisible ? (
+              <Suspense fallback={<div className="club__lanyard-loading" aria-hidden="true" />}>
+                <Lanyard
+                  frontImage={credentialFront()}
+                  backImage={credentialBack()}
+                  strapImage={credentialStrap()}
+                  cardColor="#0e1710"
+                  strapColor="#0e1710"
+                  metal="gold"
+                  finish="glossy"
+                  breeze={0.6}
+                />
+              </Suspense>
+            ) : null}
+          </div>
+        </div>
       </section>
 
       {/* Transición al mundo práctico (marfil). El detalle llega en etapa-04. */}

@@ -4,7 +4,10 @@ Memoria de trabajo del proyecto. Se actualiza al cerrar cada etapa. No reemplaza
 
 ## Estado actual
 
-- **Etapa:** 8 de 8 cerrada — **deploy en producción: https://matt31101.github.io/Grow/** (commit `25660e5`).
+- **Estado:** producción viva en https://matt31101.github.io/Grow/ + **extras post-deploy (2026-12-12):** escena scroll de la planta, credencial 3D, paleta unificada.
+- **PlantScene (D-21):** la home ya no usa SceneChapters 01–03; en su lugar, escena sticky de 520vh donde la planta se construye al bajar (raíces → tallo → hojas → cogollo con pistils y tricomas) con scroll-driven animations de CSS puro (`view-timeline`), sin JS de scroll. Fallback estático sin soporte o con `prefers-reduced-motion`. La sección cosechar (ScrollExpand) queda después de la escena.
+- **Lanyard 3D (D-20):** credencial del club GROW en la home (sección `.club`), con caras dibujadas en runtime (`lib/credentialArt.js`). `three` instalado (D-20); carga lazy con `useInView` — solo cuando la sección entra al viewport.
+- **Paleta unificada (D-22):** nuevos tokens `--amber-ink` y `--dark-3`; sin hex fuera de `tokens.css` (salvo componentes de React Bits).
 - **Deploy:** GitHub Pages (repo `Matt31101/Grow`, creado vía API con las credenciales guardadas del usuario, autorización expresa). `main` = código; `gh-pages` = build (`npm run deploy:pages` hace build con `VITE_SITE_URL` + `VITE_BASE_PATH=/Grow/`, copia `404.html` y `.nojekyll` y pushea). Recarga profunda funciona vía 404.html (GitHub devuelve 404 de estado pero sirve la SPA — igual que barbería).
 - **Config:** `vite.config.js` genera `robots.txt` + `sitemap.xml` + canonical/OG desde `VITE_SITE_URL` (plugin `seoFiles`); `manualChunks` separa react/supabase/vendor; router con `basename` desde `BASE_URL`. `netlify.toml` queda como alternativa con redirect SPA y headers de seguridad.
 - **QA en producción verificado:** home cinematográfica ✓, `/catalogo` con 10 productos desde Supabase ✓, detalle con ficha y compra ✓, login admin + panel con CRUD en producción ✓ (tras corregir el `AdminGate` fuera del `AuthProvider`, bug solo visible en producción).

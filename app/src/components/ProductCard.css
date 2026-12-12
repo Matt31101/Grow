@@ -95,7 +95,7 @@
 
 .product-card__stock--bajo {
   border-color: rgba(217, 154, 61, 0.5);
-  color: #8a5a14;
+  color: var(--amber-ink);
 }
 
 .product-card__stock--agotado {

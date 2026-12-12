@@ -1,0 +1,454 @@
+/*
+ * PlantScene — escena cinematográfica con scroll.
+ * La planta se construye por etapas (raíces → tallo → hojas → cogollo)
+ * con scroll-driven animations de CSS puro (view-timeline), sin JS.
+ *
+ * Estrategia de soporte: el estado BASE es estático y completo (todo visible,
+ * textos apilados). Dentro de @supports (animation-timeline) + sin
+ * reduced-motion se activa la puesta en escena de scroll.
+ */
+
+.plant-scene {
+  position: relative;
+  background: var(--dark);
+  color: var(--bg);
+}
+
+.plant-scene__stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 24px;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 96px var(--gutter);
+}
+
+.plant-scene__visual {
+  max-width: 460px;
+  margin-inline: auto;
+  width: 100%;
+}
+
+.plant-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* ---------- estado base estático ---------- */
+
+.plant-part,
+.plant-text {
+  opacity: 1;
+}
+
+.plant-text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line-dark);
+}
+
+.plant-text__statement {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.2vw, 2.9rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+  text-transform: uppercase;
+  text-wrap: balance;
+  max-width: 14ch;
+}
+
+.plant-text__accent {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 500;
+  text-transform: none;
+  color: var(--amber);
+}
+
+.plant-text__body {
+  max-width: 44ch;
+  color: var(--muted-dark);
+  font-size: 1rem;
+}
+
+/* colores de la planta */
+.plant-ground {
+  stroke: var(--line-dark);
+  stroke-width: 2;
+  stroke-linecap: round;
+  fill: none;
+}
+.plant-root,
+.plant-branch {
+  stroke: var(--sage);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  fill: none;
+  opacity: 0.75;
+}
+.plant-stem {
+  stroke: var(--brand-2);
+  stroke-width: 4;
+  stroke-linecap: round;
+  fill: none;
+}
+.plant-leaf-finger {
+  fill: var(--brand-2);
+  stroke: var(--dark);
+  stroke-width: 2;
+}
+.plant-leaf-rib {
+  stroke: rgba(8, 13, 9, 0.55);
+  stroke-width: 1.6;
+}
+.plant-calyx {
+  fill: var(--brand);
+  stroke: var(--dark);
+  stroke-width: 1.6;
+}
+.plant-sugar-leaf {
+  fill: var(--brand-2);
+  opacity: 0.9;
+}
+.plant-pistil {
+  stroke: var(--amber-2);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  fill: none;
+}
+.plant-trichome {
+  fill: var(--paper);
+}
+.plant-trichome--amber {
+  fill: var(--amber);
+}
+
+/* ---------- versión cinematográfica (soporte + sin reduced-motion) ---------- */
+
+@supports (animation-timeline: --plant) {
+  .plant-scene {
+    height: 520vh;
+    view-timeline: --plant block;
+  }
+
+  .plant-scene__stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    max-width: none;
+    padding-inline: var(--gutter);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 32px;
+  }
+
+  .plant-scene__visual {
+    max-width: 520px;
+    justify-self: center;
+  }
+
+  /* el spine marca el progreso de la escena */
+  .plant-scene__spine {
+    position: absolute;
+    left: calc(var(--gutter) - 6px);
+    top: 18vh;
+    bottom: 18vh;
+    width: 2px;
+    background: var(--line-dark);
+  }
+
+  .plant-scene__spine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--amber);
+    transform-origin: top;
+    transform: scaleY(0);
+    animation: plant-spine linear both;
+    animation-timeline: --plant;
+    animation-range: cover 0% cover 100%;
+  }
+
+  /* textos superpuestos: solo el activo a la vez */
+  .plant-scene__texts {
+    position: relative;
+    min-height: 340px;
+  }
+
+  .plant-text {
+    position: absolute;
+    inset: auto 0 auto 0;
+    top: 50%;
+    transform: translateY(-50%);
+    border-top: none;
+    padding: 0;
+    gap: 18px;
+    opacity: 0;
+  }
+
+  .plant-text--1 {
+    animation: plant-text-1 linear both;
+    animation-timeline: --plant;
+    animation-range: cover 2% cover 23%;
+  }
+
+  .plant-text--2 {
+    animation: plant-text-2 linear both;
+    animation-timeline: --plant;
+    animation-range: cover 23% cover 44%;
+  }
+
+  .plant-text--3 {
+    animation: plant-text-3 linear both;
+    animation-timeline: --plant;
+    animation-range: cover 44% cover 65%;
+  }
+
+  .plant-text--4 {
+    animation: plant-text-4 linear both;
+    animation-timeline: --plant;
+    animation-range: cover 65% cover 100%;
+  }
+
+  /* las partes crecen al pasar el scroll */
+  .plant-part {
+    opacity: 0;
+  }
+
+  .plant-part--roots,
+  .plant-part--stem,
+  .plant-part--leaves,
+  .plant-part--bud {
+    animation: plant-appear linear both;
+    animation-timeline: --plant;
+  }
+
+  .plant-part--roots {
+    animation-range: cover 3% cover 13%;
+  }
+
+  .plant-part--stem {
+    animation-range: cover 13% cover 25%;
+  }
+
+  .plant-part--leaves {
+    animation-range: cover 25% cover 34%;
+  }
+
+  .plant-part--bud {
+    animation-range: cover 44% cover 57%;
+  }
+
+  /* trazo que se dibuja (raíces, tallo, ramas, pistils) */
+  .plant-root,
+  .plant-branch,
+  .plant-stem,
+  .plant-pistil {
+    stroke-dasharray: 240;
+    stroke-dashoffset: 240;
+    animation: plant-draw linear both;
+    animation-timeline: --plant;
+  }
+
+  .plant-root:nth-of-type(1) { animation-range: cover 3% cover 12%; }
+  .plant-root:nth-of-type(2) { animation-range: cover 6% cover 15%; }
+  .plant-root:nth-of-type(3) { animation-range: cover 9% cover 18%; }
+  .plant-root:nth-of-type(4) { animation-range: cover 12% cover 21%; }
+
+  .plant-stem {
+    animation-range: cover 13% cover 27%;
+  }
+
+  .plant-branch:nth-of-type(1) { animation-range: cover 23% cover 30%; }
+  .plant-branch:nth-of-type(2) { animation-range: cover 27% cover 34%; }
+
+  .plant-leaf {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    opacity: 0;
+    transform: scale(0.35) rotate(-28deg);
+    animation: plant-unfurl linear both;
+    animation-timeline: --plant;
+  }
+
+  .plant-leaf:nth-of-type(1) { animation-range: cover 25% cover 36%; }
+  .plant-leaf:nth-of-type(2) { animation-range: cover 32% cover 43%; }
+  .plant-leaf:nth-of-type(3) { animation-range: cover 39% cover 50%; }
+
+  /* el racimo escala desde el centro del ápice */
+  .plant-calyx,
+  .plant-sugar-leaf {
+    opacity: 0;
+  }
+
+  .plant-calyx {
+    animation: plant-pop linear both;
+    animation-timeline: --plant;
+    animation-range: cover 47% cover 70%;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .plant-sugar-leaf {
+    animation: plant-appear linear both;
+    animation-timeline: --plant;
+    animation-range: cover 49% cover 59%;
+  }
+
+  .plant-pistil:nth-of-type(1) { animation-range: cover 55% cover 63%; }
+  .plant-pistil:nth-of-type(2) { animation-range: cover 57% cover 65%; }
+  .plant-pistil:nth-of-type(3) { animation-range: cover 59% cover 67%; }
+  .plant-pistil:nth-of-type(4) { animation-range: cover 61% cover 69%; }
+  .plant-pistil:nth-of-type(5) { animation-range: cover 63% cover 71%; }
+  .plant-pistil:nth-of-type(6) { animation-range: cover 65% cover 73%; }
+  .plant-pistil:nth-of-type(7) { animation-range: cover 67% cover 75%; }
+
+  .plant-trichome {
+    opacity: 0;
+    animation: plant-trichome-in linear both;
+    animation-timeline: --plant;
+    animation-range: cover 67% cover 83%;
+  }
+
+  /* brillo general del cogollo ya revelado */
+  .plant-part--bud {
+    animation-name: plant-appear, bud-glow;
+    animation-duration: 1s, 3.2s;
+    animation-timing-function: linear, ease-in-out;
+    animation-iteration-count: 1, infinite;
+    animation-fill-mode: both, both;
+    animation-timeline: --plant, auto;
+  }
+
+  /* keyframes */
+  @keyframes plant-appear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes plant-draw {
+    from { stroke-dashoffset: 240; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes plant-unfurl {
+    from { opacity: 0; transform: scale(0.35) rotate(-28deg); }
+    to { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+
+  @keyframes plant-pop {
+    from { opacity: 0; transform: scale(0.4); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes plant-trichome-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes plant-spine {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+  }
+
+  @keyframes plant-text-1 {
+    0% { opacity: 0; transform: translateY(-46%); }
+    12% { opacity: 1; transform: translateY(-50%); }
+    88% { opacity: 1; transform: translateY(-50%); }
+    100% { opacity: 0; transform: translateY(-54%); }
+  }
+
+  @keyframes plant-text-2 {
+    0% { opacity: 0; transform: translateY(-46%); }
+    12% { opacity: 1; transform: translateY(-50%); }
+    88% { opacity: 1; transform: translateY(-50%); }
+    100% { opacity: 0; transform: translateY(-54%); }
+  }
+
+  @keyframes plant-text-3 {
+    0% { opacity: 0; transform: translateY(-46%); }
+    12% { opacity: 1; transform: translateY(-50%); }
+    88% { opacity: 1; transform: translateY(-50%); }
+    100% { opacity: 0; transform: translateY(-54%); }
+  }
+
+  @keyframes plant-text-4 {
+    0% { opacity: 0; transform: translateY(-46%); }
+    14% { opacity: 1; transform: translateY(-50%); }
+    100% { opacity: 1; transform: translateY(-50%); }
+  }
+
+  @keyframes bud-glow {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.14); }
+  }
+
+  @media (max-width: 640px) {
+    .plant-scene__stage {
+      grid-template-columns: 1fr;
+      grid-template-rows: minmax(0, 1fr) auto;
+      align-items: end;
+      padding-block: 72px 48px;
+    }
+
+    .plant-scene__visual {
+      max-width: 340px;
+      align-self: center;
+    }
+
+    .plant-scene__texts {
+      min-height: 0;
+    }
+
+    .plant-text__statement {
+      font-size: clamp(1.4rem, 6vw, 1.9rem);
+    }
+
+    .plant-scene__spine {
+      display: none;
+    }
+  }
+}
+
+/* reduced-motion: siempre estático y completo */
+@media (prefers-reduced-motion: reduce) {
+  .plant-scene {
+    height: auto;
+  }
+
+  .plant-scene__stage {
+    position: static;
+    height: auto;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .plant-part,
+  .plant-text,
+  .plant-leaf,
+  .plant-calyx,
+  .plant-sugar-leaf,
+  .plant-trichome {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .plant-root,
+  .plant-branch,
+  .plant-stem,
+  .plant-pistil {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .plant-scene__spine {
+    display: none;
+  }
+}

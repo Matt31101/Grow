@@ -17,6 +17,8 @@
   --sage: #cfe0d2;
   --amber: #d99a3d;
   --amber-2: #e0731c;
+  --amber-ink: #8a5a14;   /* ámbar legible sobre fondos claros */
+  --dark-3: #2a2a25;      /* hover de botones oscuros */
 
   /* Líneas */
   --line: rgba(23, 23, 20, 0.12);
