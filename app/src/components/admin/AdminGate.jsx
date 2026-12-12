@@ -1,11 +1,20 @@
 import { Navigate } from "react-router-dom"
-import { useAuth } from "../../context/auth-context.jsx"
+import { AuthProvider, useAuth } from "../../context/auth-context.jsx"
 
 /**
  * Protege las rutas /admin: sin sesión → login; con sesión sin rol admin →
  * mensaje de bloqueo (nunca estado de React como fuente del rol).
+ * El AuthProvider vive acá para cubrir AdminGate + AdminLayout.
  */
 export default function AdminGate({ children }) {
+  return (
+    <AuthProvider>
+      <Gate>{children}</Gate>
+    </AuthProvider>
+  )
+}
+
+function Gate({ children }) {
   const { session, isAdmin, ready } = useAuth()
 
   if (!ready) {

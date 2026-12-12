@@ -1,0 +1,20 @@
+# GROW — alternativa de deploy en Netlify (dominio propio o subdominio gratis)
+# GitHub Pages ya está soportado con `npm run deploy:pages`; este archivo queda
+# como alternativa si el cliente prefiere Netlify (CSP y redirect SPA incluidos).
+
+[build]
+  command = "npm run build"
+  publish = "app/dist"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

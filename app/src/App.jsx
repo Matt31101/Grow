@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react"
-import { Route, Routes, useLocation } from "react-router-dom"
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom"
 import Header from "./components/Header"
 import Footer from "./components/Footer"
 import ScrollToTop from "./components/ScrollToTop"
@@ -13,7 +13,10 @@ const AdminLoginPage = lazy(() => import("./pages/admin/AdminLoginPage"))
 const AdminProductsPage = lazy(() => import("./pages/admin/AdminProductsPage"))
 const AdminInquiriesPage = lazy(() => import("./pages/admin/AdminInquiriesPage"))
 
-export default function App() {
+/** Subruta del hosting (GitHub Pages: "/Grow/") como basename del router. */
+const routerBasename = import.meta.env.BASE_URL.replace(/\/$/, "") || "/"
+
+function AppShell() {
   const { pathname } = useLocation()
   const isAdminRoute = pathname.startsWith("/admin")
 
@@ -70,5 +73,13 @@ export default function App() {
       </main>
       {isAdminRoute ? null : <Footer />}
     </>
+  )
+}
+
+export default function App() {
+  return (
+    <BrowserRouter basename={routerBasename}>
+      <AppShell />
+    </BrowserRouter>
   )
 }
