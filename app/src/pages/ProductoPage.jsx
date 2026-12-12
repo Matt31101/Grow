@@ -6,6 +6,7 @@ import AdvisorCard from "../components/AdvisorCard"
 import ProductCard from "../components/ProductCard"
 import { findProductBySlug, relatedProducts, listCategories } from "../lib/productsApi"
 import { productImages } from "../lib/placeholder"
+import { productArt } from "../lib/productArt"
 import { formatPrice } from "../lib/format"
 import { whatsappUrl } from "../lib/siteConfig"
 import { useDocumentTitle } from "../lib/useDocumentTitle"
@@ -103,10 +104,13 @@ export default function ProductoPage() {
 
   const product = state.product
   const category = state.categories.find((c) => c.id === product.categoryId) || null
+  const art = productArt[product.slug]
   const images =
     product.images && product.images.length > 0
       ? product.images
-      : productImages(category?.slug, product.brand)
+      : art
+        ? [art]
+        : productImages(category?.slug, product.brand)
   const isOut = product.stockStatus === "agotado"
   const related = state.related
 

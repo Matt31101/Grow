@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom"
 import { formatPrice } from "../lib/format"
+import { productArt } from "../lib/productArt"
 import { placeholderImage } from "../lib/placeholder"
 import "./ProductCard.css"
 
@@ -31,12 +32,13 @@ const levelLabels = {
 export default function ProductCard({ product, category }) {
   const href = `/catalogo/${product.slug}`
   const isOut = product.stockStatus === "agotado"
+  const art = productArt[product.slug]
 
   return (
     <article className={`product-card ${isOut ? "product-card--out" : ""}`}>
       <Link className="product-card__media" to={href}>
         <img
-          src={product.images?.[0] || placeholderImage(category?.slug, product.brand)}
+          src={product.images?.[0] || art || placeholderImage(category?.slug, product.brand)}
           alt={`Foto de ${product.name}`}
           loading="lazy"
           width="800"
