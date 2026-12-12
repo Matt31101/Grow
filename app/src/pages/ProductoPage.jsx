@@ -8,6 +8,7 @@ import { findProductBySlug, relatedProducts, listCategories } from "../lib/produ
 import { productImages } from "../lib/placeholder"
 import { formatPrice } from "../lib/format"
 import { whatsappUrl } from "../lib/siteConfig"
+import { useDocumentTitle } from "../lib/useDocumentTitle"
 import "./ProductoPage.css"
 
 const useLabels = {
@@ -71,6 +72,13 @@ export default function ProductoPage() {
     }
   }, [slug])
 
+  useDocumentTitle(
+    state.product ? `${state.product.name} | GROW` : "GROW | Catálogo",
+    state.product
+      ? `Ficha técnica, precio y stock de ${state.product.name}. Consultá por WhatsApp y te lo llevamos.`
+      : undefined,
+  )
+
   if (state.status === "loading") {
     return (
       <div className="producto">
@@ -104,6 +112,24 @@ export default function ProductoPage() {
 
   return (
     <div className="producto">
+      <script type="application/ld+json">
+        {JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Product",
+          name: product.name,
+          brand: { "@type": "Brand", name: product.brand },
+          description: product.description,
+          image: images.slice(0, 3),
+          offers: {
+            "@type": "Offer",
+            price: product.price,
+            priceCurrency: product.currency,
+            availability: isOut
+              ? "https://schema.org/OutOfStock"
+              : "https://schema.org/InStock",
+          },
+        })}
+      </script>
       <div className="container producto__layout">
         <div className="producto__main">
           <nav className="producto__breadcrumb" aria-label="Ruta">

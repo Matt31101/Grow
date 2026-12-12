@@ -1,0 +1,8 @@
+# GROW — robots.txt
+# Dominio placeholder (D-02): actualizar al confirmar el dominio real.
+
+User-agent: *
+Allow: /
+Disallow: /admin
+
+Sitemap: https://grow.uy/sitemap.xml

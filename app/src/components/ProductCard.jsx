@@ -34,7 +34,7 @@ export default function ProductCard({ product, category }) {
 
   return (
     <article className={`product-card ${isOut ? "product-card--out" : ""}`}>
-      <Link className="product-card__media" to={href} aria-label={product.name}>
+      <Link className="product-card__media" to={href}>
         <img
           src={product.images?.[0] || placeholderImage(category?.slug, product.brand)}
           alt={`Foto de ${product.name}`}
@@ -53,9 +53,9 @@ export default function ProductCard({ product, category }) {
           </span>
         </div>
 
-        <h3 className="product-card__name">
+        <h2 className="product-card__name">
           <Link to={href}>{product.name}</Link>
-        </h3>
+        </h2>
         <p className="product-card__brand">{product.brand}</p>
 
         <ul className="product-card__facts">

@@ -3,13 +3,13 @@ import { Route, Routes, useLocation } from "react-router-dom"
 import Header from "./components/Header"
 import Footer from "./components/Footer"
 import ScrollToTop from "./components/ScrollToTop"
-import AdminGate from "./components/admin/AdminGate"
-import AdminLayout from "./components/admin/AdminLayout"
-import AdminLoginPage from "./pages/admin/AdminLoginPage"
 import HomePage from "./pages/HomePage"
 
 const CatalogoPage = lazy(() => import("./pages/CatalogoPage"))
 const ProductoPage = lazy(() => import("./pages/ProductoPage"))
+const AdminGate = lazy(() => import("./components/admin/AdminGate"))
+const AdminLayout = lazy(() => import("./components/admin/AdminLayout"))
+const AdminLoginPage = lazy(() => import("./pages/admin/AdminLoginPage"))
 const AdminProductsPage = lazy(() => import("./pages/admin/AdminProductsPage"))
 const AdminInquiriesPage = lazy(() => import("./pages/admin/AdminInquiriesPage"))
 

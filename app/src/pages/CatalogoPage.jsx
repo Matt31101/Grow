@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react"
 import ProductCard from "../components/ProductCard"
 import { filterProducts, getFilterOptions, listCategories, listProducts } from "../lib/productsApi"
+import { useDocumentTitle } from "../lib/useDocumentTitle"
 import "./CatalogoPage.css"
 
 /** Un grupo de filtros como chips con borde; un activo por tipo. */
@@ -34,6 +35,10 @@ function FilterGroup({ name, label, options, value, onChange }) {
 }
 
 export default function CatalogoPage() {
+  useDocumentTitle(
+    "GROW | Catálogo de cultivo",
+    "Semillas, fertilizantes, iluminación, carpas, ventilación, sustratos y riego. Filtrá por categoría, uso, nivel y stock.",
+  )
   const [filters, setFilters] = useState({ category: null, use: null, level: null, stock: null })
   const [categories, setCategories] = useState([])
   const [products, setProducts] = useState([])

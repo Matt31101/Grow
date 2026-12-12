@@ -1,5 +1,6 @@
 import { supabase, hasSupabase } from "./supabaseClient"
 import { categories as localCategories, products as localProducts, filterOptions } from "../data/fallbackContent"
+import { filterProducts as pureFilter } from "./catalogFilter"
 
 /**
  * Única puerta a los datos del catálogo. Lee de Supabase (anon) y, si no
@@ -67,21 +68,8 @@ export function getFilterOptions() {
   return filterOptions
 }
 
-/**
- * Filtros combinables, un valor activo por tipo:
- * { category: "carpas" | null, use: "floracion" | null, level: ..., stock: ... }
- * Es pura: recibe la lista ya cargada.
- */
 export function filterProducts(products, filters = {}) {
-  const categoryId = filters.category ? filters.category : null
-
-  return products.filter((product) => {
-    if (categoryId && product.categoryId !== categoryId) return false
-    if (filters.use && filters.use !== "todas" && product.use !== filters.use) return false
-    if (filters.level && product.level !== filters.level) return false
-    if (filters.stock && product.stockStatus !== filters.stock) return false
-    return true
-  })
+  return pureFilter(products, filters)
 }
 
 export async function findProductBySlug(slug) {

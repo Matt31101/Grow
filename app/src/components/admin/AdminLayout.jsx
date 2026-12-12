@@ -1,10 +1,18 @@
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom"
-import { useAuth } from "../../context/auth-context.jsx"
+import { AuthProvider, useAuth } from "../../context/auth-context.jsx"
 import { siteConfig } from "../../lib/siteConfig"
 import "./AdminLayout.css"
 
 /** Layout del panel: sidebar sobrio, sin animaciones decorativas. */
 export default function AdminLayout() {
+  return (
+    <AuthProvider>
+      <AdminPanel />
+    </AuthProvider>
+  )
+}
+
+function AdminPanel() {
   const { signOut } = useAuth()
   const navigate = useNavigate()
 

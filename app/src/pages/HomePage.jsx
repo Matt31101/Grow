@@ -2,6 +2,7 @@ import { Link } from "react-router-dom"
 import SceneChapter from "../components/SceneChapter"
 import RotatingBadge from "../components/RotatingBadge"
 import StatementReveal from "../components/StatementReveal"
+import { useDocumentTitle } from "../lib/useDocumentTitle"
 import Particles from "../components/reactbits/Particles/Particles"
 import ScrollExpand from "../components/reactbits/ScrollExpand/ScrollExpand"
 import GradualBlur from "../components/reactbits/GradualBlur/GradualBlur"
@@ -27,8 +28,23 @@ const cosechaSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="2100" height=
 const cosechaSrc = `data:image/svg+xml,${encodeURIComponent(cosechaSvg)}`
 
 export default function HomePage() {
+  useDocumentTitle(
+    "GROW | Grow shop de cultivo en Uruguay",
+    "Grow shop de cultivo de interior: semillas, fertilizantes, iluminación, carpas y riego, asesorado por gente que cultiva. Consultá por WhatsApp.",
+  )
+
+  const storeJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    name: "GROW",
+    description: "Grow shop de cultivo de interior en Uruguay",
+    url: "https://grow.uy/",
+    areaServed: "Uruguay",
+  }
+
   return (
     <>
+      <script type="application/ld+json">{JSON.stringify(storeJsonLd)}</script>
       {/* 00 — Hero */}
       <SceneChapter
         id="inicio"

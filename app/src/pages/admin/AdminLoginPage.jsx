@@ -1,9 +1,17 @@
 import { useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
-import { useAuth } from "../../context/auth-context.jsx"
+import { AuthProvider, useAuth } from "../../context/auth-context.jsx"
 import "./AdminLoginPage.css"
 
 export default function AdminLoginPage() {
+  return (
+    <AuthProvider>
+      <LoginCard />
+    </AuthProvider>
+  )
+}
+
+function LoginCard() {
   const { signIn } = useAuth()
   const navigate = useNavigate()
   const [form, setForm] = useState({ email: "", password: "" })

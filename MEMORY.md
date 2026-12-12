@@ -4,7 +4,14 @@ Memoria de trabajo del proyecto. Se actualiza al cerrar cada etapa. No reemplaza
 
 ## Estado actual
 
-- **Etapa:** 5 de 8 cerrada — backend Supabase aplicado y frontend conectado.
+- **Etapa:** 7 de 8 cerrada — SEO, pruebas y optimización listas.
+- **SEO:** título + description por ruta (`useDocumentTitle`), JSON-LD `Store` (home) y `Product` (detalle), `robots.txt` con `Disallow: /admin`, `sitemap.xml` estático (dominio placeholder `grow.uy` — D-02), favicon SVG propio. Lighthouse: Accessibility 96 · Best Practices 100 · SEO 100.
+- **Pruebas:** `npm test` (node --test) — 15/15 verdes: format, slug, catalogFilter (extraído a `lib/catalogFilter.js`, puro), fallbackContent (slugs únicos, categorías válidas, specs en pares). `slugify` normaliza `×`→`x`.
+- **Performance:** chunk principal 302 KB (el auth vive solo en los chunks de admin); catálogo/detalle/admin en chunks lazy. Lighthouse performance en móvil quedó pendiente de medir con deploy real (partículas y fuentes por CDN).
+- **Admin:** `/admin/login` con usuario `grow.admin.uy@gmail.com` (placeholder de email, D-02) — la contraseña inicial está solo en `app/.env.local` (gitignored); **el dueño debe cambiarla** y actualizar el email cuando lo confirme. Rol `admin` en `app_metadata` asignado por SQL; confirmación de email hecha por SQL.
+- **Panel:** `AdminGate` (redirige sin sesión; bloquea sin rol), `AdminLayout` con sidebar, header/footer públicos ocultos en rutas admin. Productos: tabla con stock editable en un click, crear/editar (specs como líneas "Etiqueta: valor" → jsonb), eliminar en dos pasos. Consultas: tarjetas con avance `nueva` → `contactada` → `cerrada`.
+- **Verificado E2E:** login correcto, crear producto (aparece 11 en el panel), eliminar en dos pasos (vuelve a 10), cambio de stock persiste, página de consultas con estado vacío, catálogo público usa los mismos datos. Consola limpia.
+- **Bundle:** chunk principal de 523 KB (supabase-js + auth en el eager) — advertencia del build; optimizar code-splitting en etapa-07.
 - **Supabase:** proyecto `grow-cultivo` (`bqyntbaojgrfxoafivsr`, sa-east-1, D-19). Migraciones `init_schema_rls` + `add_products_highlight` + `seed_catalog` aplicadas vía MCP. La organización quedó al límite de 2 proyectos gratis: el prototipo inmobiliario está pausado (datos conservados).
 - **Datos:** el catálogo lee de Supabase (verificado en la pestaña); `productsApi` async con fallback a `fallbackContent.js` si no hay env o falla (D-10). `filterProducts` es puro sobre la lista cargada.
 - **Consultas:** el formulario del detalle guarda en `inquiries` con `status='nueva'` forzado por la base (probado E2E) y además abre WhatsApp; si Supabase no está, la consulta no se pierde (abre WhatsApp igual).
@@ -34,7 +41,8 @@ Memoria de trabajo del proyecto. Se actualiza al cerrar cada etapa. No reemplaza
 1. Confirmar nombre definitivo, ciudad y contacto (D-02, D-03).
 2. Confirmar si vende semillas y bajo qué normativa local; ajustar redacción legal (D-04).
 3. Definir moneda y precios.
-4. Fotos reales de productos (por ahora Unsplash/Pexels para la maqueta).
+4. Fotos reales de productos (por ahora placeholders SVG).
+5. **Cambiar la contraseña del admin y el email placeholder** (`grow.admin.uy@gmail.com` → email real del dueño). La contraseña inicial vive en `app/.env.local`. Cambiar rol/email exige re-login (trampa conocida).
 
 ## Trampas conocidas (aprendidas en proyectos anteriores)
 
@@ -58,4 +66,4 @@ Memoria de trabajo del proyecto. Se actualiza al cerrar cada etapa. No reemplaza
 
 ## Próximo paso sugerido
 
-Crear `specs/etapa-06-admin-crud`: login de admin (`app_metadata.role = 'admin'`), `AdminGate`, CRUD de productos y categorías, cambio de stock con un click y gestión de consultas (`nueva` → `contactada` → `cerrada`). Recordar la trampa: cambio de rol exige re-login para refrescar el JWT.
+`etapa-08-deploy`: hosting (Netlify o Vercel) con redirect SPA para recargas profundas, `VITE_SITE_URL` real para robots/sitemap, dominio, fotos reales en el bucket `products` y QA final con Lighthouse en producción. Antes: cambiar contraseña/email del admin (pendiente de negocio).
