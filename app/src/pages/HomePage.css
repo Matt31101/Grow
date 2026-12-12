@@ -1,6 +1,193 @@
+/* GROW — home cinematográfica.
+   Fondo global: foto de hojas + partículas fijas detrás de todas las
+   secciones (D-23). El contenido va en una capa encima (z-index 1). */
+
+.home {
+  position: relative;
+}
+
+/* Fondo fijo: foto de hojas con scrim de legibilidad */
+.home-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: var(--dark) url("../assets/leaves-bg.avif") center / cover no-repeat;
+}
+
+.home-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 13, 9, 0.6) 0%,
+    rgba(8, 13, 9, 0.45) 45%,
+    rgba(8, 13, 9, 0.7) 100%
+  );
+}
+
+/* Partículas fijas encima de la foto */
+.home-particles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.home-particles > * {
+  width: 100%;
+  height: 100%;
+}
+
+/* El contenido de la home vive sobre el fondo */
+.home > .chapter,
+.home > .club,
+.home > .practical {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+/* ---------- Capítulos ---------- */
+
+.chapter {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 120px var(--gutter) 96px;
+  background: var(--dark);
+  color: var(--bg);
+  overflow: hidden;
+}
+
+.chapter__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.chapter__bg > * {
+  width: 100%;
+  height: 100%;
+}
+
+/* Gradiente de protección: el texto siempre se lee sobre las partículas */
+.chapter__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(8, 13, 9, 0.55) 0%, rgba(8, 13, 9, 0.2) 45%, rgba(8, 13, 9, 0.65) 100%);
+}
+
+.chapter__inner {
+  position: relative;
+  z-index: 2;
+  max-width: var(--container);
+  margin-inline: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.chapter__label {
+  margin-bottom: 8px;
+}
+
+.chapter__statement {
+  font-family: var(--font-display);
+  font-size: var(--fs-statement);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.0;
+  text-transform: uppercase;
+  text-wrap: balance;
+  max-width: 16ch;
+}
+
+.chapter__statement--harvest {
+  font-size: clamp(2rem, 4.6vw, 4.2rem);
+  max-width: 20ch;
+}
+
+.chapter__text {
+  max-width: 46ch;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--muted-dark);
+}
+
+.chapter__action {
+  margin-top: 16px;
+}
+
+/* Capítulo cosechar: statement arriba, imagen expandible debajo */
+.chapter--harvest {
+  gap: 48px;
+  padding-bottom: 0;
+}
+
+/* Mundo práctico (ahora sobre el fondo oscuro global) */
+.practical {
+  padding: 120px var(--gutter) 140px;
+}
+
+.practical__inner {
+  max-width: var(--container);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.practical__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  text-wrap: balance;
+  max-width: 16ch;
+  color: var(--bg);
+}
+
+.practical__title em {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 500;
+  text-transform: none;
+  color: var(--amber);
+}
+
+.practical__note {
+  max-width: 55ch;
+  color: var(--muted-dark);
+}
+
+.practical__cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  width: fit-content;
+  padding: 10px 22px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--dark);
+  background: var(--bg);
+  border-radius: 999px;
+  transition: background var(--dur-fast) var(--ease);
+}
+
+.practical__cta:hover {
+  background: var(--amber);
+}
+
 /* El club GROW: credencial 3D */
 .club {
-  background: var(--dark);
   color: var(--bg);
   padding: 120px var(--gutter);
   border-top: 1px solid var(--line-dark);
@@ -72,22 +259,12 @@
   border-radius: var(--radius);
   overflow: hidden;
   background: radial-gradient(ellipse 70% 60% at 50% 30%, rgba(46, 122, 79, 0.25), transparent),
-    var(--dark-2);
+    rgba(14, 23, 16, 0.6);
 }
 
 .club__lanyard-loading {
   position: absolute;
   inset: 0;
-}
-
-@media (max-width: 1024px) {
-  .club__inner {
-    grid-template-columns: 1fr;
-  }
-
-  .club__lanyard {
-    height: 360px;
-  }
 }
 
 /* Fallback de lazy loading */
@@ -103,99 +280,32 @@
   text-transform: uppercase;
 }
 
-/* Gradientes estáticos para capítulos sin partículas (máx. 2 fondos animados por página) */
-.chapter__gradient--sage {
-  background:
-    radial-gradient(ellipse 70% 55% at 75% 15%, rgba(46, 122, 79, 0.28), transparent),
-    radial-gradient(ellipse 55% 45% at 15% 90%, rgba(26, 92, 56, 0.22), transparent),
-    var(--dark);
-}
-
-.chapter__gradient--light {
-  background:
-    radial-gradient(ellipse 60% 40% at 25% 20%, rgba(217, 154, 61, 0.16), transparent),
-    radial-gradient(ellipse 70% 50% at 85% 85%, rgba(46, 122, 79, 0.2), transparent),
-    var(--dark);
-}
-
-/* Capítulo 04: statement arriba, imagen expandible debajo */
-.chapter--harvest {
-  gap: 48px;
-  padding-bottom: 0;
-}
-
-.chapter__statement--harvest {
-  font-size: clamp(2rem, 4.6vw, 4.2rem);
-  max-width: 20ch;
-}
-
-/* GradualBlur se ancla al borde inferior del capítulo */
-.chapter--harvest {
-  position: relative;
-}
-
-/* Mundo práctico (marfil) */
-.practical {
-  background: var(--bg);
-  color: var(--ink);
-  padding: 120px var(--gutter) 140px;
-}
-
-.practical__inner {
-  max-width: var(--container);
-  margin-inline: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.practical__title {
-  font-family: var(--font-display);
-  font-size: var(--fs-title);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-  text-wrap: balance;
-  max-width: 16ch;
-}
-
-.practical__title em {
-  font-family: var(--font-accent);
-  font-style: italic;
-  font-weight: 500;
-  text-transform: none;
-  color: var(--brand);
-}
-
-.practical__note {
-  max-width: 55ch;
-  color: var(--muted);
-}
-
-.practical__cta {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  width: fit-content;
-  padding: 10px 22px;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--bg);
-  background: var(--dark);
-  border-radius: 999px;
-  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
-}
-
-.practical__cta:hover {
-  background: var(--brand);
-}
-
 @media (max-width: 640px) {
+  .chapter {
+    padding-top: 96px;
+    padding-bottom: 72px;
+  }
+
+  .chapter__statement {
+    max-width: 100%;
+  }
+
   .practical {
     padding-top: 80px;
     padding-bottom: 96px;
+  }
+
+  .club__lanyard {
+    height: 360px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .club__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .club__lanyard {
+    height: 360px;
   }
 }

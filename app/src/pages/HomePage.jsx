@@ -3,18 +3,16 @@ import { Link } from "react-router-dom"
 import SceneChapter from "../components/SceneChapter"
 import RotatingBadge from "../components/RotatingBadge"
 import StatementReveal from "../components/StatementReveal"
-import PlantScene from "../components/plant/PlantScene"
 import { useInView } from "../lib/useInView"
 import { credentialFront, credentialBack, credentialStrap } from "../lib/credentialArt"
 import { whatsappUrl } from "../lib/siteConfig"
-
-const Lanyard = lazy(() => import("../components/reactbits/Lanyard/Lanyard"))
 import { useDocumentTitle } from "../lib/useDocumentTitle"
 import Particles from "../components/reactbits/Particles/Particles"
 import ScrollExpand from "../components/reactbits/ScrollExpand/ScrollExpand"
-import GradualBlur from "../components/reactbits/GradualBlur/GradualBlur"
 import { siteConfig } from "../lib/siteConfig"
 import "./HomePage.css"
+
+const Lanyard = lazy(() => import("../components/reactbits/Lanyard/Lanyard"))
 
 /* SVG placeholder a 21:9 para el capítulo de cosecha hasta tener fotos reales (D-09). */
 const cosechaSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="900">
@@ -53,8 +51,29 @@ export default function HomePage() {
   }
 
   return (
-    <>
+    <div className="home">
+      {/* Fondo global: hojas + partículas en TODA la home (D-23) */}
+      <div className="home-bg" aria-hidden="true" />
+      <div className="home-particles" aria-hidden="true">
+        <Particles
+          particleCount={200}
+          particleSpread={10}
+          speed={0.1}
+          particleColors={["#cfe0d2", "#f6f5ef", "#d99a3d"]}
+          particleBaseSize={100}
+          sizeRandomness={1}
+          glow={0.6}
+          twinkle={0.4}
+          drift="up"
+          driftSpeed={0.5}
+          moveParticlesOnHover={false}
+          clickBurst={false}
+          disableRotation
+        />
+      </div>
+
       <script type="application/ld+json">{JSON.stringify(storeJsonLd)}</script>
+
       {/* 00 — Hero */}
       <SceneChapter
         id="inicio"
@@ -63,27 +82,7 @@ export default function HomePage() {
         statement="Todo cultivo empieza con una *semilla*."
         text="Semillas, fertilizantes, iluminación, carpas y riego, elegidos por gente que cultiva. Armamos tu kit y te acompañamos de la semilla a la cosecha."
         action={<RotatingBadge to="/catalogo" label="Ver kits">Ver kits</RotatingBadge>}
-        background={
-          <Particles
-            particleCount={200}
-            particleSpread={10}
-            speed={0.1}
-            particleColors={["#cfe0d2", "#f6f5ef", "#d99a3d"]}
-            particleBaseSize={100}
-            sizeRandomness={1}
-            glow={0.6}
-            twinkle={0.4}
-            drift="up"
-            driftSpeed={0.5}
-            moveParticlesOnHover={false}
-            clickBurst={false}
-            disableRotation
-          />
-        }
       />
-
-      {/* 01–04 — La planta se construye al bajar (raíces → tallo → hojas → cogollo) */}
-      <PlantScene />
 
       {/* 05 — Cosechar: imagen a sangre que se expande al scrollear */}
       <section className="chapter chapter--harvest" id="cosechar" aria-label="Capítulo 05 — Cosechar">
@@ -102,15 +101,6 @@ export default function HomePage() {
           scrollHint="Seguí bajando"
           overlayScrim={0.4}
           useWindowScroll
-        />
-
-        <GradualBlur
-          position="bottom"
-          target="parent"
-          height="8rem"
-          strength={2.5}
-          tint="rgba(246, 245, 239, 0.4)"
-          opacity={0.8}
         />
       </section>
 
@@ -154,10 +144,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Transición al mundo práctico (marfil). El detalle llega en etapa-04. */}
+      {/* Transición al mundo práctico */}
       <section className="practical" id="catalogo" aria-label="Catálogo">
         <div className="practical__inner">
-          <p className="eyebrow">El mundo práctico</p>
+          <p className="eyebrow eyebrow--dark">El mundo práctico</p>
           <h2 className="practical__title">
             La <em>historia</em> sigue en el catálogo.
           </h2>
@@ -170,6 +160,6 @@ export default function HomePage() {
           </Link>
         </div>
       </section>
-    </>
+    </div>
   )
 }
