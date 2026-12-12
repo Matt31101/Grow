@@ -4,7 +4,11 @@ Memoria de trabajo del proyecto. Se actualiza al cerrar cada etapa. No reemplaza
 
 ## Estado actual
 
-- **Etapa:** 7 de 8 cerrada — SEO, pruebas y optimización listas.
+- **Etapa:** 8 de 8 cerrada — **deploy en producción: https://matt31101.github.io/Grow/** (commit `25660e5`).
+- **Deploy:** GitHub Pages (repo `Matt31101/Grow`, creado vía API con las credenciales guardadas del usuario, autorización expresa). `main` = código; `gh-pages` = build (`npm run deploy:pages` hace build con `VITE_SITE_URL` + `VITE_BASE_PATH=/Grow/`, copia `404.html` y `.nojekyll` y pushea). Recarga profunda funciona vía 404.html (GitHub devuelve 404 de estado pero sirve la SPA — igual que barbería).
+- **Config:** `vite.config.js` genera `robots.txt` + `sitemap.xml` + canonical/OG desde `VITE_SITE_URL` (plugin `seoFiles`); `manualChunks` separa react/supabase/vendor; router con `basename` desde `BASE_URL`. `netlify.toml` queda como alternativa con redirect SPA y headers de seguridad.
+- **QA en producción verificado:** home cinematográfica ✓, `/catalogo` con 10 productos desde Supabase ✓, detalle con ficha y compra ✓, login admin + panel con CRUD en producción ✓ (tras corregir el `AdminGate` fuera del `AuthProvider`, bug solo visible en producción).
+- **Lighthouse producción:** Accessibility 100 · Best Practices 100 · SEO 100.
 - **SEO:** título + description por ruta (`useDocumentTitle`), JSON-LD `Store` (home) y `Product` (detalle), `robots.txt` con `Disallow: /admin`, `sitemap.xml` estático (dominio placeholder `grow.uy` — D-02), favicon SVG propio. Lighthouse: Accessibility 96 · Best Practices 100 · SEO 100.
 - **Pruebas:** `npm test` (node --test) — 15/15 verdes: format, slug, catalogFilter (extraído a `lib/catalogFilter.js`, puro), fallbackContent (slugs únicos, categorías válidas, specs en pares). `slugify` normaliza `×`→`x`.
 - **Performance:** chunk principal 302 KB (el auth vive solo en los chunks de admin); catálogo/detalle/admin en chunks lazy. Lighthouse performance en móvil quedó pendiente de medir con deploy real (partículas y fuentes por CDN).
@@ -46,12 +50,15 @@ Memoria de trabajo del proyecto. Se actualiza al cerrar cada etapa. No reemplaza
 
 ## Trampas conocidas (aprendidas en proyectos anteriores)
 
+- GitHub Pages: el push de la rama `gh-pages` habilita Pages automáticamente; el CDN de Fastly cachea hasta 10 min — tras un deploy, esperar o hard-reload con `ignoreCache`.
+- En GitHub Pages las rutas profundas devuelven **status 404** pero sirven la SPA (404.html = index): funciona en navegadores, `Invoke-WebRequest` tira excepción por el estado. No confundir con una recarga rota.
 - El caché de transformación de Vite HMR puede quedar stale tras edits parciales: sintoma de archivos "viejos" servidos aunque el disco esté bien. Fix confiable: reescribir el archivo completo o reiniciar el dev server.
 - Cambiar `.env.local` reinicia el server de Vite solo (esperar el reload).
 - `window.open` sin gesto de usuario puede ser bloqueado; el formulario de compra abre WhatsApp tras guardar: si el popup no abre, la consulta igual quedó en la base (mensaje aria-live informa).
 - `list_tables` reporta conteos aproximados; verificar filas con `execute_sql`.
 - Supabase free tier: máximo 2 proyectos por organización; `pause_project` no borra datos.
 - El seed falla entero si una columna no existe: revisar el error 42703 y aplicar la migración de esquema antes de re-seedear.
+- React Router: `useLocation`/`useAuth` solo dentro del `BrowserRouter`/`AuthProvider` — al refactorizar layouts, verificar quién provee el contexto (el bug del AdminGate en producción salió de ahí).
 - `Particles` (React Bits): con `alphaParticles` las partículas quedan casi invisibles sobre fondo oscuro; no usarlo en este tema. Se auto-pausa fuera de viewport (IntersectionObserver + visibilitychange) — no hace falta envolverlo.
 - `ScrollExpand`: en modo interno (`useWindowScroll` false) el track colapsa a 0 si el contenedor no tiene altura explícita. Usar `useWindowScroll` (D-14).
 - Un espacio normal al final de un `<span>` inline-block colapsa y pega las palabras ("TODOCULTIVO"); usar `&nbsp;` dentro del span.
@@ -66,4 +73,4 @@ Memoria de trabajo del proyecto. Se actualiza al cerrar cada etapa. No reemplaza
 
 ## Próximo paso sugerido
 
-`etapa-08-deploy`: hosting (Netlify o Vercel) con redirect SPA para recargas profundas, `VITE_SITE_URL` real para robots/sitemap, dominio, fotos reales en el bucket `products` y QA final con Lighthouse en producción. Antes: cambiar contraseña/email del admin (pendiente de negocio).
+Proyecto cerrado en su primera versión. Pendientes de negocio (ver arriba): cambiar contraseña/email del admin, fotos reales de productos, confirmar nombre/ciudad/contacto y dominio propio (si se compra, mover a Netlify con `netlify.toml` ya listo). Para iterar: nueva etapa con `specs/_plantilla`, deploy con `npm run deploy:pages`.
