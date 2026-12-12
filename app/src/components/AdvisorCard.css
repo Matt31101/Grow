@@ -1,0 +1,42 @@
+.advisor {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.advisor__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--bg);
+  background: var(--brand);
+  border-radius: 50%;
+}
+
+.advisor__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.advisor__role {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.advisor__note {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}

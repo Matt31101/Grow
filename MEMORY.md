@@ -4,11 +4,16 @@ Memoria de trabajo del proyecto. Se actualiza al cerrar cada etapa. No reemplaza
 
 ## Estado actual
 
-- **Etapa:** 2 de 8 cerrada — home cinematográfica con capítulos funcionando (commit pendiente de verificar con `git log`).
-- **Instalado:** react, react-dom, vite 8.4.2, @vitejs/plugin-react. Sin dependencias nuevas (D-12).
-- **Home:** 5 capítulos (00 Hero · 01 Germinar · 02 Vegetar · 03 Florecer · 04 Cosechar) con `SceneChapter`, statements que se revelan por palabras (`StatementReveal`), badge circular rotante por capítulo (`RotatingBadge`), partículas en hero y florecer (React Bits `Particles`), imagen expandible con `ScrollExpand` en cosechar y transición `GradualBlur` negro→marfil al bloque "El mundo práctico".
-- **React Bits descargados del registro oficial** en `src/components/reactbits/`: `Particles`, `ScrollExpand`, `GradualBlur`, `Aurora` (todos `dependencies: []`). Props leídas de los archivos antes de integrar.
-- **Verificado:** build OK (258KB js / 12KB css), consola limpia, sin scroll horizontal en 360px, scrub del ScrollExpand funciona, partículas se pausan fuera de viewport (lo maneja el componente).
+- **Etapa:** 4 de 8 cerrada — detalle de producto completo (commit `etapa-04`, verificado con `git log`).
+- **Rutas:** `/`, `/catalogo` y `/catalogo/:slug` (lazy, con ScrollToTop). Recarga directa y 404 de slug resueltos.
+- **Detalle:** galería propia (miniaturas + contador + lightbox accesible), velo y CTA de reposición en `agotado`, ficha técnica 2 columnas, "Cómo se usa" por fase, tarjeta de asesor, relacionados con completado a 3, PurchaseCard sticky (precio, cantidad 1–10, formulario que arma el mensaje de WhatsApp con producto y cantidad, sello "Stock verificado hoy") y barra fija móvil con `safe-area-inset-bottom`.
+- **Galería/carousel propios (D-17):** los componentes de React Bits equivalentes piden gsap/hugeicons; los reemplazos no suman dependencias.
+- **Consultas:** el formulario de compra hoy arma el mensaje de WhatsApp. La persistencia en Supabase (`inquiries`) llega en etapa-05.
+- **Catálogo:** filtros combinables como chips (categoría / uso / nivel / stock, un activo por tipo), grilla de 3→2→1 columnas, estado vacío con "Quitar filtros", contador de resultados, precios en UYU tabulares, chips de stock (En stock con punto verde / Bajo stock ámbar / Agotado punteado).
+- **Datos:** `fallbackContent.js` con 8 categorías y 10 productos de maqueta (D-10); capa aislada en `productsApi.js` (`filterProducts`, `findProductBySlug`, `relatedProducts` listos para etapa-04/05).
+- **Imágenes:** placeholders SVG por categoría en `lib/placeholder.js` (D-09) — reemplazar por fotos reales.
+- **Trampa nueva:** el caché de transformación de Vite puede quedar stale si un edit queda a mitad de estado — reescribir el archivo completo lo invalida.
+- **Verificado:** build OK (catálogo en chunk separado 11KB), consola limpia, navegación home↔catálogo, filtros, estado vacío, targets ≥ 44px.
 - **Git:** repo inicializado en `grow/`, commit raíz `etapa-01`.
 - **Dev server:** corriendo en `http://localhost:5173/`.
 
@@ -43,4 +48,4 @@ Memoria de trabajo del proyecto. Se actualiza al cerrar cada etapa. No reemplaza
 
 ## Próximo paso sugerido
 
-Crear `specs/etapa-02-home-cinematica` y construir los capítulos 00–04 de la home con statements y fondos de partículas (decidir si se descarga un componente de React Bits del registro o se arma el fondo a mano en canvas/CSS; instalar `ogl`/`gsap` solo con autorización).
+Crear `specs/etapa-05-supabase-schema-rls`: migraciones de `categories`, `products` e `inquiries` con RLS, seed con el catálogo de maqueta, y swap de `productsApi` a Supabase (misma firma). El formulario de compra pasa a guardar consultas con `status='nueva'`. Requiere crear el proyecto Supabase (MCP supabase ya está configurado a nivel de usuario).

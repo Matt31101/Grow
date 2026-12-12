@@ -18,3 +18,5 @@ Formato: `D-NN · fecha · decisión · motivo`. Agregar, nunca borrar.
 - **D-13 · 2026-12-11 · `ScrollExpand` con placeholder SVG** (gradiente verde/ámbar 21:9 en data URI) hasta tener fotos reales de cosecha (relacionada con D-09).
 - **D-14 · 2026-12-11 · `ScrollExpand` en modo `useWindowScroll`:** el scrub ocurre con el scroll de la página (el modo interno requiere altura explícita del contenedor y anida scroll).
 - **D-15 · 2026-12-11 · `alphaParticles` de `Particles` desactivado:** con el tema oscuro dejó las partículas casi invisibles; sin él se ven correctas.
+- **D-16 · 2026-12-12 · `react-router-dom` instalado (rutas reales: `/` y `/catalogo`):** `CatalogoPage` en lazy load; las pages no importan Supabase. Cambios de rutas en Header/Footer/badges con `Link`.
+- **D-17 · 2026-12-12 · Galería, lightbox y tarjeta de asesor hechos a mano:** `DepthCarousel`/`Masonry`/`ProfileCard` del registro exigen `gsap` o `hugeicons`; se reemplazan por componentes propios sin dependencias (galería con miniaturas + contador, lightbox accesible, asesor simple). Los React Bits se reservan para piezas sin dependencias.

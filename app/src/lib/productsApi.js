@@ -40,7 +40,10 @@ export function findProductBySlug(slug) {
 
 export function relatedProducts(product, limit = 3) {
   if (!product) return []
-  return products
-    .filter((p) => p.id !== product.id && (p.use === product.use || p.categoryId === product.categoryId))
-    .slice(0, limit)
+  const matches = products.filter(
+    (p) => p.id !== product.id && (p.use === product.use || p.categoryId === product.categoryId),
+  )
+  // Completar con otros productos si la coincidencia directa da pocos
+  const rest = products.filter((p) => p.id !== product.id && !matches.includes(p))
+  return [...matches, ...rest].slice(0, limit)
 }

@@ -1,0 +1,166 @@
+import { Link, useParams } from "react-router-dom"
+import ProductGallery from "../components/ProductGallery"
+import PurchaseCard from "../components/PurchaseCard"
+import AdvisorCard from "../components/AdvisorCard"
+import ProductCard from "../components/ProductCard"
+import { findProductBySlug, relatedProducts, listCategories } from "../lib/productsApi"
+import { productImages } from "../lib/placeholder"
+import { formatPrice } from "../lib/format"
+import { whatsappUrl } from "../lib/siteConfig"
+import "./ProductoPage.css"
+
+const useLabels = {
+  todas: "Todas las fases",
+  germinacion: "Germinación",
+  vegetativo: "Vegetativo",
+  floracion: "Floración",
+}
+
+const levelLabels = {
+  principiante: "Principiante",
+  intermedio: "Intermedio",
+  avanzado: "Avanzado",
+}
+
+const howToByUse = {
+  germinacion: [
+    "Humedecé el sustrato hasta que esté húmedo, no empapado.",
+    "Sembrá a 5–10 mm de profundidad y tapá con luz indirecta.",
+    "Mantené 22–26 °C hasta ver el brote (2–5 días).",
+  ],
+  vegetativo: [
+    "Colgá el equipo a la altura del dosel y repartí la cobertura.",
+    "Programá 18 h de luz y 6 de oscuridad.",
+    "Medí clima y consumo con el higrómetro desde el día uno.",
+  ],
+  floracion: [
+    "Pasá la nutrición de floración desde la segunda semana.",
+    "Bajá la humedad objetivo a 45–55% para evitar hongos.",
+    "Cortá, secá y curá con paciencia: la cosecha no se apura.",
+  ],
+  todas: [
+    "Definí tu espacio: medidas, ventilación y electricidad.",
+    "Armá el kit según tu nivel y anotá cada compra.",
+    "Seguí el calendario y registrá cada riego.",
+  ],
+}
+
+export default function ProductoPage() {
+  const { slug } = useParams()
+  const product = findProductBySlug(slug)
+
+  if (!product) {
+    return (
+      <div className="producto producto--empty">
+        <p className="eyebrow">404</p>
+        <h1 className="producto__title">Ese producto no existe (todavía).</h1>
+        <Link className="producto__back" to="/catalogo">
+          Volver al catálogo
+        </Link>
+      </div>
+    )
+  }
+
+  const category = listCategories().find((c) => c.id === product.categoryId)
+  const images = productImages(category?.slug, product.brand)
+  const isOut = product.stockStatus === "agotado"
+  const related = relatedProducts(product)
+
+  return (
+    <div className="producto">
+      <div className="container producto__layout">
+        <div className="producto__main">
+          <nav className="producto__breadcrumb" aria-label="Ruta">
+            <Link to="/catalogo">Catálogo</Link>
+            <span aria-hidden="true"> / </span>
+            <span aria-current="page">{product.name}</span>
+          </nav>
+
+          <header className="producto__head">
+            <p className="eyebrow producto__category">
+              {category?.name} · {product.brand}
+            </p>
+            <h1 className="producto__title">{product.name}</h1>
+            <ul className="producto__chips">
+              <li>{useLabels[product.use]}</li>
+              <li>{levelLabels[product.level]}</li>
+              <li>{product.highlight}</li>
+              {isOut ? <li className="producto__chips-out">Agotado</li> : null}
+            </ul>
+          </header>
+
+          <ProductGallery images={images} alt={product.name} isOut={isOut} />
+
+          <section className="producto__block" aria-label="Descripción">
+            <h2 className="producto__subtitle">Qué es y por qué lo recomendamos</h2>
+            <p>{product.description}</p>
+            <p>
+              Lo vendemos porque pasa por nuestras manos antes que por las tuyas.
+              Si no queda claro algo del armado, el asesor lo explica por WhatsApp
+              sin vueltas.
+            </p>
+          </section>
+
+          <section className="producto__block" aria-label="Ficha técnica">
+            <h2 className="producto__subtitle">Ficha técnica</h2>
+            <dl className="producto__specs">
+              {product.specs.map(([label, value]) => (
+                <div key={label} className="producto__spec">
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
+          <section className="producto__block" aria-label="Cómo se usa">
+            <h2 className="producto__subtitle">Cómo se usa</h2>
+            <ol className="producto__steps">
+              {howToByUse[product.use].map((step, i) => (
+                <li key={step}>
+                  <span className="producto__step-index" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  {step}
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section className="producto__block" aria-label="Relacionados">
+            <h2 className="producto__subtitle">Va bien con esto</h2>
+            <ul className="producto__related">
+              {related.map((p) => (
+                <li key={p.id}>
+                  <ProductCard
+                    product={p}
+                    category={listCategories().find((c) => c.id === p.categoryId)}
+                  />
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <AdvisorCard />
+        </div>
+
+        <div className="producto__side">
+          <PurchaseCard product={product} />
+        </div>
+      </div>
+
+      {/* Barra fija en móvil: precio + WhatsApp */}
+      <div className="producto__bar">
+        <span className="producto__bar-price">{formatPrice(product.price)}</span>
+        <a
+          className="producto__bar-cta"
+          href={whatsappUrl(product.name)}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {isOut ? "Consultar reposición" : "Consultar stock"}
+        </a>
+      </div>
+    </div>
+  )
+}
