@@ -6,12 +6,12 @@
   position: relative;
 }
 
-/* Fondo fijo: foto de hojas con scrim de legibilidad */
+/* Fondo fijo: plantas sobre negro (la parte vacía superior da aire al texto) */
 .home-bg {
   position: fixed;
   inset: 0;
   z-index: 0;
-  background: var(--dark) url("../assets/leaves-bg.avif") center / cover no-repeat;
+  background: var(--dark) url("../assets/plants-dark.avif") center bottom / cover no-repeat;
 }
 
 .home-bg::after {
@@ -20,9 +20,9 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(8, 13, 9, 0.6) 0%,
-    rgba(8, 13, 9, 0.45) 45%,
-    rgba(8, 13, 9, 0.7) 100%
+    rgba(8, 13, 9, 0.72) 0%,
+    rgba(8, 13, 9, 0.5) 45%,
+    rgba(8, 13, 9, 0.75) 100%
   );
 }
 
@@ -255,11 +255,21 @@
 
 .club__lanyard {
   position: relative;
-  height: 420px;
+  height: 480px;
+  max-width: 440px;
+  margin-inline: auto;
+  width: 100%;
   border-radius: var(--radius);
   overflow: hidden;
-  background: radial-gradient(ellipse 70% 60% at 50% 30%, rgba(46, 122, 79, 0.25), transparent),
-    rgba(14, 23, 16, 0.6);
+  border: 1px solid var(--line-dark);
+  background: var(--dark) url("../assets/plant-closeup.avif") center / cover no-repeat;
+}
+
+.club__lanyard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 13, 9, 0.35), rgba(8, 13, 9, 0.55));
 }
 
 .club__lanyard-loading {

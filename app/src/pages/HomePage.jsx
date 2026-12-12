@@ -10,27 +10,10 @@ import { useDocumentTitle } from "../lib/useDocumentTitle"
 import Particles from "../components/reactbits/Particles/Particles"
 import ScrollExpand from "../components/reactbits/ScrollExpand/ScrollExpand"
 import { siteConfig } from "../lib/siteConfig"
+import leafReflection from "../assets/leaf-reflection.avif"
 import "./HomePage.css"
 
 const Lanyard = lazy(() => import("../components/reactbits/Lanyard/Lanyard"))
-
-/* SVG placeholder a 21:9 para el capítulo de cosecha hasta tener fotos reales (D-09). */
-const cosechaSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="900">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0e1710"/>
-      <stop offset="0.6" stop-color="#12301c"/>
-      <stop offset="1" stop-color="#080d09"/>
-    </linearGradient>
-    <radialGradient id="h" cx="0.5" cy="0.15" r="0.8">
-      <stop offset="0" stop-color="#d99a3d" stop-opacity="0.35"/>
-      <stop offset="1" stop-color="#d99a3d" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="2100" height="900" fill="url(#g)"/>
-  <rect width="2100" height="900" fill="url(#h)"/>
-</svg>`
-const cosechaSrc = `data:image/svg+xml,${encodeURIComponent(cosechaSvg)}`
 
 export default function HomePage() {
   const lanyardRef = useRef(null)
@@ -95,8 +78,8 @@ export default function HomePage() {
         </div>
 
         <ScrollExpand
-          src={cosechaSrc}
-          alt="Interior de cultivo iluminado en verde y ámbar (imagen de reemplazo)"
+          src={leafReflection}
+          alt="Hoja de cannabis sobre fondo negro con reflejo"
           title="El momento que empezó con una semilla."
           scrollHint="Seguí bajando"
           overlayScrim={0.4}
@@ -136,7 +119,7 @@ export default function HomePage() {
                   strapColor="#0e1710"
                   metal="gold"
                   finish="glossy"
-                  breeze={0.6}
+                  breeze={0.15}
                 />
               </Suspense>
             ) : null}
