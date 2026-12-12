@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react"
-import { siteConfig } from "../lib/siteConfig"
+import { Link } from "react-router-dom"
+import { siteConfig, whatsappUrl } from "../lib/siteConfig"
 import "./MenuOverlay.css"
 
 /** Panel full-screen con links grandes. Cierra con Escape, click en el fondo o en un link. */
@@ -39,13 +40,13 @@ export default function MenuOverlay({ id, open, links, onClose }) {
         <nav aria-label="Navegación principal">
           <ul className="menu-overlay__links">
             {links.map((link, index) => (
-              <li key={link.href}>
-                <a href={link.href} onClick={onClose}>
+              <li key={link.label}>
+                <Link to={link.to} onClick={onClose}>
                   <span className="menu-overlay__index" aria-hidden="true">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

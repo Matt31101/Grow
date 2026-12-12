@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react"
+import { Link } from "react-router-dom"
 import MenuOverlay from "./MenuOverlay"
-import { siteConfig } from "../lib/siteConfig"
+import { siteConfig, whatsappUrl } from "../lib/siteConfig"
 import "./Header.css"
 
 const links = [
-  { label: "Catálogo", href: "#catalogo" },
-  { label: "Guía", href: "#guia" },
-  { label: "Contacto", href: "#contacto" },
+  { label: "Catálogo", to: "/catalogo" },
+  { label: "Guía", to: "/" },
+  { label: "Contacto", to: "/" },
 ]
 
 export default function Header() {
@@ -37,11 +38,11 @@ export default function Header() {
           Menú
         </button>
 
-        <a className="header__brand" href="/">
+        <Link className="header__brand" to="/">
           {siteConfig.brand}
-        </a>
+        </Link>
 
-        <a className="header__cta" href="#contacto">
+        <a className="header__cta" href={whatsappUrl()}>
           Consultar stock
         </a>
       </div>

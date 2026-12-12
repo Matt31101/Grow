@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom"
 import SceneChapter from "../components/SceneChapter"
 import RotatingBadge from "../components/RotatingBadge"
 import StatementReveal from "../components/StatementReveal"
@@ -35,7 +36,7 @@ export default function HomePage() {
         label={`Grow shop · ${siteConfig.city}`}
         statement="Todo cultivo empieza con una *semilla*."
         text="Semillas, fertilizantes, iluminación, carpas y riego, elegidos por gente que cultiva. Armamos tu kit y te acompañamos de la semilla a la cosecha."
-        action={<RotatingBadge href="#catalogo" label="Ver kits">Ver kits</RotatingBadge>}
+        action={<RotatingBadge to="/catalogo" label="Ver kits">Ver kits</RotatingBadge>}
         background={
           <Particles
             particleCount={200}
@@ -62,7 +63,7 @@ export default function HomePage() {
         label="Germinar"
         statement="Todo nace en el *sustrato*."
         text="Tierra viva, bandejas y el kit de arranque que usamos nosotros: germinación sin drama y calendario de riego desde el día uno."
-        action={<RotatingBadge href="#catalogo" label="Kit de arranque">Kit de arranque</RotatingBadge>}
+        action={<RotatingBadge to="/catalogo" label="Kit de arranque">Kit de arranque</RotatingBadge>}
         background={<div className="chapter__gradient chapter__gradient--sage" />}
       />
 
@@ -73,7 +74,7 @@ export default function HomePage() {
         label="Vegetar"
         statement="La luz es la *receta*."
         text="LED con espectro y ciclo por fase: 18 horas de luz, 6 de oscuridad, y el consumo bien medido en la factura."
-        action={<RotatingBadge href="#catalogo" label="Ver iluminación">Ver iluminación</RotatingBadge>}
+        action={<RotatingBadge to="/catalogo" label="Ver iluminación">Ver iluminación</RotatingBadge>}
         background={<div className="chapter__gradient chapter__gradient--light" />}
       />
 
@@ -84,7 +85,7 @@ export default function HomePage() {
         label="Florecer"
         statement="Acá se define la *cosecha*."
         text="Nutrición de floración, extracción de aire y control de humedad. El último tramo es donde se gana o se pierde el cultivo."
-        action={<RotatingBadge href="#catalogo" label="Nutrición y aire">Nutrición y aire</RotatingBadge>}
+        action={<RotatingBadge to="/catalogo" label="Nutrición y aire">Nutrición y aire</RotatingBadge>}
         background={
           <Particles
             particleCount={140}
@@ -133,7 +134,7 @@ export default function HomePage() {
         />
       </section>
 
-      {/* Transición al mundo práctico (marfil). El catálogo entra en etapa-03. */}
+      {/* Transición al mundo práctico (marfil). El detalle llega en etapa-04. */}
       <section className="practical" id="catalogo" aria-label="Catálogo">
         <div className="practical__inner">
           <p className="eyebrow">El mundo práctico</p>
@@ -141,9 +142,12 @@ export default function HomePage() {
             La <em>historia</em> sigue en el catálogo.
           </h2>
           <p className="practical__note">
-            Catálogo con filtros por categoría, uso y nivel, detalle de producto con
-            ficha técnica y consultas por WhatsApp. En construcción (etapa-03).
+            Filtros por categoría, uso y nivel; detalle de producto con ficha técnica
+            y consultas por WhatsApp.
           </p>
+          <Link className="practical__cta" to="/catalogo">
+            Ver catálogo completo
+          </Link>
         </div>
       </section>
     </>

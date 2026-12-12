@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom"
 import { siteConfig, whatsappUrl } from "../lib/siteConfig"
 import "./Footer.css"
 
@@ -5,9 +6,8 @@ import "./Footer.css"
 export default function Footer() {
   const year = new Date().getFullYear()
   const links = [
-    { label: "Catálogo", href: "#catalogo" },
-    { label: "Guía de cultivo", href: "#guia" },
-    { label: "Contacto", href: "#contacto" },
+    { label: "Catálogo", to: "/catalogo" },
+    { label: "Guía de cultivo", to: "/" },
     { label: "WhatsApp", href: whatsappUrl() },
   ]
 
@@ -18,7 +18,11 @@ export default function Footer() {
           <ul className="footer__links">
             {links.map((link) => (
               <li key={link.label}>
-                <a href={link.href}>{link.label}</a>
+                {link.to ? (
+                  <Link to={link.to}>{link.label}</Link>
+                ) : (
+                  <a href={link.href}>{link.label}</a>
+                )}
               </li>
             ))}
           </ul>

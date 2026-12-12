@@ -1,16 +1,17 @@
+import { Link } from "react-router-dom"
 import { useId } from "react"
 import "./RotatingBadge.css"
 
 /**
  * Badge circular con texto rotante (estilo del reel de referencia): la única
- * acción por capítulo. El anillo SVG es decorativo; el <a> real es accesible.
+ * acción por capítulo. El anillo SVG es decorativo; el enlace real es accesible.
  */
-export default function RotatingBadge({ href = "#", label, children }) {
+export default function RotatingBadge({ to = "/", label, children }) {
   const pathId = useId()
   const ringText = `${children} · ${children} · ${children} ·`
 
   return (
-    <a className="rotating-badge" href={href} aria-label={label}>
+    <Link className="rotating-badge" to={to} aria-label={label}>
       <svg className="rotating-badge__ring" viewBox="0 0 100 100" aria-hidden="true">
         <defs>
           <path
@@ -33,6 +34,6 @@ export default function RotatingBadge({ href = "#", label, children }) {
           strokeLinejoin="round"
         />
       </svg>
-    </a>
+    </Link>
   )
 }
