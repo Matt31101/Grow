@@ -1,0 +1,44 @@
+.statement__words {
+  display: block;
+}
+
+.statement__word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.35em);
+  filter: blur(6px);
+  transition:
+    opacity var(--dur) var(--ease),
+    transform var(--dur) var(--ease),
+    filter var(--dur) var(--ease);
+}
+
+.statement--in .statement__word {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* Stagger 40–70ms por palabra (sin estilos inline, regla del proyecto) */
+.statement--in .statement__word:nth-child(1)  { transition-delay: 0ms; }
+.statement--in .statement__word:nth-child(2)  { transition-delay: 55ms; }
+.statement--in .statement__word:nth-child(3)  { transition-delay: 110ms; }
+.statement--in .statement__word:nth-child(4)  { transition-delay: 165ms; }
+.statement--in .statement__word:nth-child(5)  { transition-delay: 220ms; }
+.statement--in .statement__word:nth-child(6)  { transition-delay: 275ms; }
+.statement--in .statement__word:nth-child(7)  { transition-delay: 330ms; }
+.statement--in .statement__word:nth-child(8)  { transition-delay: 385ms; }
+.statement--in .statement__word:nth-child(9)  { transition-delay: 440ms; }
+.statement--in .statement__word:nth-child(10) { transition-delay: 495ms; }
+.statement--in .statement__word:nth-child(11) { transition-delay: 550ms; }
+.statement--in .statement__word:nth-child(12) { transition-delay: 605ms; }
+.statement--in .statement__word:nth-child(13) { transition-delay: 660ms; }
+.statement--in .statement__word:nth-child(14) { transition-delay: 715ms; }
+
+.statement__accent {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 500;
+  text-transform: none;
+  color: var(--amber);
+}

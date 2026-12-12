@@ -1,12 +1,12 @@
 # Tasks — etapa 01 base
 
-- [ ] npm install en app/
-- [ ] index.html (lang, título, meta, fuentes)
-- [ ] tokens.css + global.css
-- [ ] siteConfig.js + format.js + slug.js
-- [ ] Header + MenuOverlay
-- [ ] Footer
-- [ ] main.jsx + App.jsx + HomePage placeholder
-- [ ] build OK + verificación manual (teclado, Escape, 360px)
-- [ ] git init + commit etapa-01
-- [ ] MEMORY.md actualizado
+- [x] npm install en app/
+- [x] index.html (lang, título, meta, fuentes)
+- [x] tokens.css + global.css
+- [x] siteConfig.js + format.js + slug.js
+- [x] Header + MenuOverlay
+- [x] Footer
+- [x] main.jsx + App.jsx + HomePage placeholder
+- [x] build OK + verificación manual (teclado, Escape, 360px: sin scroll horizontal, consola limpia)
+- [x] git init + commit etapa-01 (83d7cda)
+- [x] MEMORY.md actualizado

@@ -14,3 +14,7 @@ Formato: `D-NN · fecha · decisión · motivo`. Agregar, nunca borrar.
 - **D-08 · 2026-12-11 · Estética sobria:** prohibido el cliché grow shop (neón psicodélico, hojas estampadas como decoración). Criterio: editorial botánico técnico.
 - **D-09 · 2026-12-11 · Fotos de maqueta de Unsplash/Pexels con crédito; reemplazar por fotos reales de productos antes de publicar.**
 - **D-10 · 2026-12-11 · Datos en modo demo:** `src/data/fallbackContent.js` mantiene la web pública usable sin Supabase; el admin nunca simula datos.
+- **D-12 · 2026-12-11 · Partículas con React Bits `Particles` (variante JS-CSS, `dependencies: []`), no con `ogl`/`gsap`:** menos peso y cero dependencias nuevas. `SplitText` descartado por exigir gsap; el reveal por palabras es propio (`StatementReveal`). Máximo 2 fondos animados por página (hero y florecer; germinar/vegetar usan gradientes estáticos).
+- **D-13 · 2026-12-11 · `ScrollExpand` con placeholder SVG** (gradiente verde/ámbar 21:9 en data URI) hasta tener fotos reales de cosecha (relacionada con D-09).
+- **D-14 · 2026-12-11 · `ScrollExpand` en modo `useWindowScroll`:** el scrub ocurre con el scroll de la página (el modo interno requiere altura explícita del contenedor y anida scroll).
+- **D-15 · 2026-12-11 · `alphaParticles` de `Particles` desactivado:** con el tema oscuro dejó las partículas casi invisibles; sin él se ven correctas.

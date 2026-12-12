@@ -1,66 +1,75 @@
-.home {
-  min-height: 100vh;
+/* Gradientes estáticos para capítulos sin partículas (máx. 2 fondos animados por página) */
+.chapter__gradient--sage {
+  background:
+    radial-gradient(ellipse 70% 55% at 75% 15%, rgba(46, 122, 79, 0.28), transparent),
+    radial-gradient(ellipse 55% 45% at 15% 90%, rgba(26, 92, 56, 0.22), transparent),
+    var(--dark);
+}
+
+.chapter__gradient--light {
+  background:
+    radial-gradient(ellipse 60% 40% at 25% 20%, rgba(217, 154, 61, 0.16), transparent),
+    radial-gradient(ellipse 70% 50% at 85% 85%, rgba(46, 122, 79, 0.2), transparent),
+    var(--dark);
+}
+
+/* Capítulo 04: statement arriba, imagen expandible debajo */
+.chapter--harvest {
+  gap: 48px;
+  padding-bottom: 0;
+}
+
+.chapter__statement--harvest {
+  font-size: clamp(2rem, 4.6vw, 4.2rem);
+  max-width: 20ch;
+}
+
+/* GradualBlur se ancla al borde inferior del capítulo */
+.chapter--harvest {
+  position: relative;
+}
+
+/* Mundo práctico (marfil) */
+.practical {
+  background: var(--bg);
+  color: var(--ink);
+  padding: 120px var(--gutter) 140px;
+}
+
+.practical__inner {
+  max-width: var(--container);
+  margin-inline: auto;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 24px;
-  padding: calc(var(--chrome-h) + 48px) var(--gutter) 80px;
-  background:
-    radial-gradient(ellipse 80% 60% at 50% 110%, rgba(46, 122, 79, 0.35), transparent),
-    linear-gradient(180deg, var(--dark) 0%, var(--dark-2) 100%);
-  color: var(--bg);
+  gap: 20px;
 }
 
-.home__eyebrow {
-  margin-bottom: 8px;
-}
-
-.home__statement {
+.practical__title {
   font-family: var(--font-display);
-  font-size: var(--fs-statement);
+  font-size: var(--fs-title);
   font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.02;
-  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
   text-wrap: balance;
-  max-width: 14ch;
+  max-width: 16ch;
 }
 
-.home__statement em {
+.practical__title em {
   font-family: var(--font-accent);
   font-style: italic;
   font-weight: 500;
   text-transform: none;
-  color: var(--amber);
+  color: var(--brand);
 }
 
-.home__note {
+.practical__note {
   max-width: 55ch;
-  color: var(--muted-dark);
+  color: var(--muted);
 }
 
-.home__note code {
-  font-size: 0.9em;
-  color: var(--sage);
-}
-
-.home__cta {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  width: fit-content;
-  padding: 10px 22px;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--dark);
-  background: var(--bg);
-  border-radius: 999px;
-  transition: background var(--dur-fast) var(--ease);
-}
-
-.home__cta:hover {
-  background: var(--amber);
+@media (max-width: 640px) {
+  .practical {
+    padding-top: 80px;
+    padding-bottom: 96px;
+  }
 }
