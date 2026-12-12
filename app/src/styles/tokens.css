@@ -1,0 +1,49 @@
+/* GROW — tokens del tema "botánica cinematográfica" */
+:root {
+  /* Base */
+  --bg: #f6f5ef;            /* marfil: catálogo, detalle, mundo práctico */
+  --bg-soft: #ecebdf;
+  --dark: #080d09;          /* negro invernadero: hero, capítulos, CTA */
+  --dark-2: #0e1710;
+  --ink: #171714;
+  --muted: #6b6c62;
+  --muted-dark: rgba(246, 245, 239, 0.62);
+  --paper: #fffdf8;
+  --danger: #9b2c2c;
+
+  /* Marca */
+  --brand: #1a5c38;
+  --brand-2: #2e7a4f;
+  --sage: #cfe0d2;
+  --amber: #d99a3d;
+  --amber-2: #e0731c;
+
+  /* Líneas */
+  --line: rgba(23, 23, 20, 0.12);
+  --line-dark: rgba(246, 245, 239, 0.14);
+
+  /* Radios y sombras */
+  --radius: 20px;
+  --radius-sm: 12px;
+  --shadow: 0 24px 60px -30px rgba(8, 13, 9, 0.55);
+
+  /* Movimiento */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 0.35s;
+  --dur: 0.6s;
+  --dur-slow: 0.9s;
+
+  /* Tipografía */
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-ui: "Archivo", system-ui, sans-serif;
+  --font-accent: "Fraunces", Georgia, serif;
+
+  --fs-statement: clamp(2.6rem, 7vw, 6.5rem);
+  --fs-title: clamp(2rem, 3.6vw, 3.25rem);
+  --fs-body: 1rem;
+
+  /* Layout */
+  --container: 1200px;
+  --gutter: 24px;
+  --chrome-h: 60px;
+}

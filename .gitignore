@@ -1,0 +1,13 @@
+# Dependencias
+node_modules/
+
+# Build
+app/dist/
+
+# Entorno
+.env.local
+.env.*.local
+
+# Sistema
+Thumbs.db
+.DS_Store

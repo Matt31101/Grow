@@ -1,0 +1,16 @@
+# DECISIONES.md — Registro de decisiones
+
+Formato: `D-NN · fecha · decisión · motivo`. Agregar, nunca borrar.
+
+## Decisiones activas
+
+- **D-01 · 2026-12-11 · Stack fijado:** React 19 + Vite + JavaScript + CSS puro + Supabase. Sin TypeScript ni Tailwind. Igual que ompt-maestro y barberia-web para reutilizar todo lo aprendido.
+- **D-02 · 2026-12-11 · Marca de trabajo "GROW".** Nombre, ciudad y contacto definitivos quedan como placeholders en `siteConfig` hasta definición del negocio.
+- **D-03 · 2026-12-11 · Moneda y precios pendientes.** Formateo centralizado en `src/lib/format.js`; no hardcodear precios en JSX.
+- **D-04 · 2026-12-11 · Nota legal sobre semillas:** si el catálogo muestra semillas, revisar la normativa local antes de publicar; ajustar redacción del sitio.
+- **D-05 · 2026-12-11 · Estructura de la web = reel de referencia (Pioneer · Corn Revolution):** home cinematográfica por capítulos con statements y fondos de partículas; catálogo y detalle en base clara. Análisis completo en `docs/REFERENCIAS.md`.
+- **D-06 · 2026-12-11 · Venta por WhatsApp:** sin carrito ni pagos en la primera versión. El CTA principal consulta stock y asesora por WhatsApp con mensaje prellenado.
+- **D-07 · 2026-12-11 · React Bits variante `JS-CSS`, solo desde el registro oficial.** Nunca de memoria. Dependencias WebGL (ogl/three) requieren autorización previa y justificación por componente.
+- **D-08 · 2026-12-11 · Estética sobria:** prohibido el cliché grow shop (neón psicodélico, hojas estampadas como decoración). Criterio: editorial botánico técnico.
+- **D-09 · 2026-12-11 · Fotos de maqueta de Unsplash/Pexels con crédito; reemplazar por fotos reales de productos antes de publicar.**
+- **D-10 · 2026-12-11 · Datos en modo demo:** `src/data/fallbackContent.js` mantiene la web pública usable sin Supabase; el admin nunca simula datos.
