@@ -6,8 +6,7 @@ import "./Header.css"
 
 const links = [
   { label: "Catálogo", to: "/catalogo" },
-  { label: "Guía", to: "/" },
-  { label: "Contacto", to: "/" },
+  { label: "Contacto", to: "/contacto" },
 ]
 
 export default function Header() {

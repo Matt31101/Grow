@@ -34,7 +34,7 @@
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--bg);
+  color: var(--ink);
 }
 
 .header__burger {
@@ -61,7 +61,7 @@
   font-size: 18px;
   letter-spacing: 0.08em;
   text-decoration: none;
-  color: var(--bg);
+  color: var(--ink);
 }
 
 .header__cta {
@@ -75,7 +75,7 @@
   letter-spacing: 0.18em;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--bg);
+  color: var(--ink);
   border: 1px solid var(--line-dark);
   border-radius: 999px;
   transition: background var(--dur-fast) var(--ease);

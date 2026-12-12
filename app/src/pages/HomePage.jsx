@@ -8,7 +8,6 @@ import { credentialFront, credentialBack, credentialStrap } from "../lib/credent
 import { whatsappUrl } from "../lib/siteConfig"
 import { useDocumentTitle } from "../lib/useDocumentTitle"
 import Particles from "../components/reactbits/Particles/Particles"
-import ScrollExpand from "../components/reactbits/ScrollExpand/ScrollExpand"
 import { siteConfig } from "../lib/siteConfig"
 import leafReflection from "../assets/leaf-reflection.avif"
 import "./HomePage.css"
@@ -67,7 +66,7 @@ export default function HomePage() {
         action={<RotatingBadge to="/catalogo" label="Ver kits">Ver kits</RotatingBadge>}
       />
 
-      {/* 05 — Cosechar: imagen a sangre que se expande al scrollear */}
+      {/* 05 — Cosechar: cierre simple y estético */}
       <section className="chapter chapter--harvest" id="cosechar" aria-label="Capítulo 05 — Cosechar">
         <div className="chapter__inner">
           <p className="eyebrow eyebrow--dark chapter__label">04 — Cosechar</p>
@@ -75,16 +74,18 @@ export default function HomePage() {
             Menos del *1%* de las semillas llega a cosecha.
           </StatementReveal>
           <p className="chapter__text">Y las que llegan, valen el viaje.</p>
-        </div>
 
-        <ScrollExpand
-          src={leafReflection}
-          alt="Hoja de cannabis sobre fondo negro con reflejo"
-          title="El momento que empezó con una semilla."
-          scrollHint="Seguí bajando"
-          overlayScrim={0.4}
-          useWindowScroll
-        />
+          <figure className="cosecha-photo">
+            <img
+              src={leafReflection}
+              alt="Hoja de cannabis sobre fondo negro con reflejo"
+              loading="lazy"
+              width="1600"
+              height="900"
+            />
+            <figcaption>El momento que empezó con una semilla.</figcaption>
+          </figure>
+        </div>
       </section>
 
       {/* El club: credencial 3D (Lanyard de React Bits, carga solo al verlo) */}

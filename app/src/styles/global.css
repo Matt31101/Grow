@@ -48,7 +48,7 @@ ol {
 
 /* Foco visible en todo interactivo */
 :focus-visible {
-  outline: 2px solid var(--amber);
+  outline: 2px solid var(--brass);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -60,13 +60,24 @@ ol {
   padding-inline: var(--gutter);
 }
 
-/* Etiqueta micro editorial */
+/* Etiqueta micro editorial: línea + texto (estilo del Proyecto Inmobiliaria) */
 .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--muted);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
 }
 
 .eyebrow--dark {

@@ -1,33 +1,36 @@
-/* GROW — tokens del tema "botánica cinematográfica" */
+/* GROW — tokens del tema "editorial botánico oscuro" (unificado con la
+   dirección de arte del Proyecto Inmobiliaria: sage itálico + latón). */
 :root {
-  /* Base */
-  --bg: #f6f5ef;            /* marfil: catálogo, detalle, mundo práctico */
-  --bg-soft: #ecebdf;
-  --dark: #080d09;          /* negro invernadero: hero, capítulos, CTA */
-  --dark-2: #0e1710;
-  --ink: #171714;
-  --muted: #5c5d52;
-  --muted-dark: rgba(246, 245, 239, 0.68);
-  --paper: #fffdf8;
-  --danger: #9b2c2c;
+/* Base — todo el sitio es oscuro editorial */
+  --bg: #0a0c0b;            /* fondo global del sitio */
+  --bg-soft: #101412;       /* bloques sobre el fondo */
+  --dark: #0a0c0b;          /* alias del fondo */
+  --dark-2: #0e110f;
+  --dark-3: #1a1d1a;        /* hover de botones oscuros */
+  --ink: #f1eee7;           /* texto principal (claro) */
+  --muted: #9ca096;
+  --muted-dark: #9ca096;    /* alias: mismo muted en todo el sitio */
+  --paper: #101412;         /* tarjetas e inputs (ahora oscuros) */
+  --danger: #c96a5a;
 
   /* Marca */
-  --brand: #1a5c38;
+  --brand: #1f6b43;         /* verde para CTAs y WhatsApp */
   --brand-2: #2e7a4f;
-  --sage: #cfe0d2;
-  --amber: #d99a3d;
-  --amber-2: #e0731c;
-  --amber-ink: #8a5a14;   /* ámbar legible sobre fondos claros */
-  --dark-3: #2a2a25;      /* hover de botones oscuros */
+  --sage: #a9c7b4;          /* acento: palabra itálica de los titulares */
+  --brass: #c9a86a;         /* latón: detalles, chips y sellos */
+  --amber: #c9a86a;         /* alias de latón para usos existentes */
+  --amber-2: #d99a3d;
+  --amber-ink: #c9a86a;     /* latón legible sobre oscuro */
+  --danger-ink: #c96a5a;
 
   /* Líneas */
-  --line: rgba(23, 23, 20, 0.12);
-  --line-dark: rgba(246, 245, 239, 0.14);
+  --line: rgba(241, 238, 231, 0.12);
+  --line-dark: rgba(241, 238, 231, 0.14);
 
   /* Radios y sombras */
   --radius: 20px;
   --radius-sm: 12px;
-  --shadow: 0 24px 60px -30px rgba(8, 13, 9, 0.55);
+  --shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.6);
 
   /* Movimiento */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);

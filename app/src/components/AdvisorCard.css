@@ -18,7 +18,7 @@
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.4rem;
-  color: var(--bg);
+  color: var(--ink);
   background: var(--brand);
   border-radius: 50%;
 }

@@ -31,7 +31,7 @@
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
-  color: var(--bg);
+  color: var(--ink);
   background: var(--brand);
   border-radius: 999px;
   transition: background var(--dur-fast) var(--ease);
@@ -64,7 +64,7 @@
 
 .admin-cta--danger:hover {
   background: var(--danger);
-  color: var(--bg);
+  color: var(--ink);
 }
 
 /* Formulario */

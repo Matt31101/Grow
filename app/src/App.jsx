@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react"
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom"
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom"
 import Header from "./components/Header"
 import Footer from "./components/Footer"
 import ScrollToTop from "./components/ScrollToTop"
@@ -7,6 +7,7 @@ import HomePage from "./pages/HomePage"
 
 const CatalogoPage = lazy(() => import("./pages/CatalogoPage"))
 const ProductoPage = lazy(() => import("./pages/ProductoPage"))
+const ContactoPage = lazy(() => import("./pages/ContactoPage"))
 const AdminGate = lazy(() => import("./components/admin/AdminGate"))
 const AdminLayout = lazy(() => import("./components/admin/AdminLayout"))
 const AdminLoginPage = lazy(() => import("./pages/admin/AdminLoginPage"))
@@ -69,6 +70,15 @@ function AppShell() {
               </Suspense>
             }
           />
+          <Route
+            path="/contacto"
+            element={
+              <Suspense fallback={<div className="page-loading" aria-live="polite">Cargando…</div>}>
+                <ContactoPage />
+              </Suspense>
+            }
+          />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
       {isAdminRoute ? null : <Footer />}

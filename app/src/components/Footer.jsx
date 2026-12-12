@@ -7,7 +7,7 @@ export default function Footer() {
   const year = new Date().getFullYear()
   const links = [
     { label: "Catálogo", to: "/catalogo" },
-    { label: "Guía de cultivo", to: "/" },
+    { label: "Contacto", to: "/contacto" },
     { label: "WhatsApp", href: whatsappUrl() },
   ]
 

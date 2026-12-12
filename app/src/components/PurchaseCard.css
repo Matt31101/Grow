@@ -162,7 +162,7 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--bg);
+  color: var(--ink);
   background: var(--brand);
   border-radius: 999px;
   transition: background var(--dur-fast) var(--ease);

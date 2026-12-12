@@ -44,7 +44,7 @@
   font-size: 12px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--bg);
+  color: var(--ink);
   border: 1px solid var(--line-dark);
   border-radius: 999px;
 }
@@ -67,7 +67,7 @@
   letter-spacing: -0.02em;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--bg);
+  color: var(--ink);
   transition: color var(--dur-fast) var(--ease);
 }
 
