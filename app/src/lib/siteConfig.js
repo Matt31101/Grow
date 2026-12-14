@@ -2,6 +2,12 @@
  * Fuente única de datos de marca y contacto (D-02, D-03: placeholders).
  * Nunca repetir estos valores en componentes: importar de acá.
  */
+const configuredSiteUrl = import.meta.env?.VITE_SITE_URL
+const basePath = import.meta.env?.BASE_URL || "/"
+const runtimeSiteUrl =
+  typeof window !== "undefined" ? `${window.location.origin}${basePath}` : ""
+const siteUrl = (configuredSiteUrl || runtimeSiteUrl || "https://grow.uy").replace(/\/+$/, "")
+
 export const siteConfig = {
   brand: "GROW",
   tagline: "Grow shop de cultivo de interior",
@@ -9,8 +15,7 @@ export const siteConfig = {
   country: "Uruguay",
   locale: "es-UY",
   currency: "UYU",
-  // En GitHub Pages el deploy define VITE_SITE_URL; en local cae al placeholder.
-  siteUrl: (import.meta.env?.VITE_SITE_URL || "https://grow.uy").replace(/\/+$/, ""),
+  siteUrl,
   whatsapp: {
     number: "59899123456", // solo dígitos, formato internacional, placeholder
     defaultMessage: "Hola, quiero asesoramiento para mi cultivo.",
