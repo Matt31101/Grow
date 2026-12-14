@@ -1,0 +1,1 @@
+import{n as e,t}from"./supabaseClient-Dk5wObpk.js";async function n({productId:n,name:r,phone:i,message:a=``,quantity:o=1}){if(!t)throw Error(`SUPABASE_OFF`);let{error:s}=await e.from(`inquiries`).insert({product_id:n,name:r,phone:i,message:a,quantity:o});if(s)throw s;return!0}export{n as t};
