@@ -1,15 +1,41 @@
 # GROW 🌱
 
-Web pública y panel admin de **GROW**, un grow shop de cultivo de interior (semillas, fertilizantes, iluminación, carpas, ventilación, sustratos, riego y herramientas).
+![Portada de GROW](docs/screenshots/home.jpg)
 
-**Producción:** https://matt31101.github.io/Grow/
+Grow shop de cultivo de interior en Montevideo. Web pública con catálogo, fichas técnicas y consultas; panel de administración para productos, stock y mensajes.
 
-## Stack
+**Demo online:** https://matt31101.github.io/Grow/
 
-- React 19 + Vite, JavaScript puro, CSS plano (sin TypeScript ni Tailwind).
-- Supabase: Postgres con RLS, Auth (admin por `app_metadata.role`), Storage.
-- React Bits (variante `JS-CSS`, descargados del registro oficial) + un modelo 3D con `three` (Lanyard).
-- React Router con lazy loading y GitHub Pages con `404.html` para recargas profundas.
+**Stack:** React 19 + Vite · Supabase (Postgres, RLS, Auth y Storage) · React Router · React Bits + Three.js
+
+**Calidad:** Lighthouse **100 / 100 / 100** en home, catálogo y ficha de producto (accesibilidad, buenas prácticas y SEO).
+
+## Qué mirar
+
+| Ruta | Qué muestra |
+|---|---|
+| `/` | Home editorial con fondo de plantas, partículas y credencial 3D del club. |
+| `/catalogo` | 10 productos con filtros por categoría, uso, nivel y stock. |
+| `/catalogo/:slug` | Ficha con galería, ficha técnica, pasos de uso, relacionados y JSON-LD `Product`. |
+| `/contacto` | Formulario de asesoramiento que guarda la consulta en Supabase. |
+| `/admin/login` | Panel para productos, stock y consultas (requiere Supabase y rol admin). |
+
+- Catálogo leído desde Supabase con respaldo local para que la demo nunca quede vacía.
+- Consultas por WhatsApp por producto y formulario con validación.
+- Sitemap con home, catálogo, las 10 fichas y contacto; `robots.txt` excluye `/admin`.
+- Diseño responsive, foco visible, `prefers-reduced-motion` y contraste AA.
+
+## Demo vs producción
+
+La demo pública usa datos de maqueta: nombres de producto, precios, stock, teléfono y email son de ejemplo, y las fotos de producto son de Pexels. El panel admin necesita un proyecto Supabase con las migraciones de `supabase/` y un usuario con `app_metadata.role = "admin"`.
+
+Antes de publicar para un cliente:
+
+1. Reemplazar datos de marca y contacto en `app/src/lib/siteConfig.js`.
+2. Cargar productos, precios, stock e imágenes reales.
+3. Revisar la normativa local sobre venta de semillas.
+4. Definir dominio y ejecutar el deploy con `VITE_SITE_URL` y `VITE_BASE_PATH`.
+5. Correr `npm test`, `npm run build` y una revisión de Lighthouse.
 
 ## Correr en local
 
@@ -21,45 +47,54 @@ npm run dev        # http://localhost:5173
 
 Variables en `app/.env.local` (no se commitea):
 
-```
+```env
 VITE_SUPABASE_URL=...
 VITE_SUPABASE_ANON_KEY=...
-VITE_SITE_URL=...        # dominio para robots/sitemap (placeholder: https://grow.uy)
-VITE_BASE_PATH=...       # vacío salvo GitHub Pages (/Grow/)
+VITE_SITE_URL=https://grow.uy
+VITE_BASE_PATH=/Grow/
+```
+
+Sin las variables de Supabase la app funciona en modo demo con el catálogo de respaldo.
+
+## Scripts
+
+```bash
+npm run build        # build de producción en app/dist
+npm run preview      # sirve el build
+npm test             # pruebas de catálogo, slugs y formato
+npm run deploy:pages # build + push a la rama gh-pages
 ```
 
 ## Deploy
 
+GitHub Pages desde la rama `gh-pages`:
+
 ```bash
 cd app
-npm run deploy:pages   # build + push a la rama gh-pages
+npm run deploy:pages
 ```
 
-Alternativa: `netlify.toml` en la raíz (redirect SPA + headers de seguridad).
-
-## Panel admin
-
-`/admin/login` — CRUD de productos, stock en un click y gestión de consultas. El rol se asigna con `app_metadata.role = 'admin'` en Supabase (cambiar rol exige re-login).
+`netlify.toml` en la raíz queda como alternativa con redirect SPA y headers de seguridad.
 
 ## Estructura
 
-```
-AGENTS.md               guía operativa para agentes (leer primero)
-MEMORY.md               memoria de trabajo (estado, trampas, pendientes)
-PROMPT-DISENO.md        prompt maestro para regenerar/extender la web
-docs/                   referencias, decisiones, producto y Supabase
+```text
+app/                    aplicación React + Vite
+  src/pages/            home, catálogo, ficha, contacto y admin
+  src/lib/              APIs de Supabase, filtros, formato y SEO
+  src/data/             catálogo de respaldo
+  src/assets/           imágenes del catálogo y fondos
+supabase/               migraciones y seed
+docs/                   decisiones, producto y Supabase
 specs/                  etapas con spec, plan y tareas
-app/src/                páginas, componentes, lib (capa de datos), styles
-supabase/               migraciones y seed (espejo de lo aplicado)
-.opencode/skills/       skills del proyecto (maestro, referencias, backend…)
 ```
 
-## Fotos
+## Panel admin
 
-- Las imágenes del cliente viven en `app/src/assets/` (AVIF/JPG optimizados).
-- Las fotos de producto actuales son de stock de **Pexels** (licencia Pexels, uso libre sin atribución obligatoria) — se reemplazan por fotos propias cuando el negocio las entregue.
-- Las imágenes del fondo y secciones también son del cliente; los placeholders de respaldo son SVG generados en `app/src/lib/placeholder.js`.
+`/admin/login` permite crear y editar productos, cambiar stock y leer consultas. El rol se asigna en Supabase con `app_metadata.role = 'admin'`; cambiar el rol exige volver a iniciar sesión.
 
-## Documentación
+## Fotos y licencias
 
-Toda la guía operativa, decisiones (D-01 a D-27) y trampas conocidas están en `AGENTS.md`, `MEMORY.md` y `docs/`.
+- Fotografías de producto: Pexels (licencia libre, sin atribución obligatoria).
+- Fondos y credencial: activos del proyecto.
+- Tipografías: Archivo y Fraunces vía Google Fonts.

@@ -33,6 +33,10 @@ export default function HomePage() {
 
   return (
     <div className="home">
+      <h1 className="sr-only">
+        GROW — Grow shop de cultivo de interior en Montevideo
+      </h1>
+
       {/* Fondo global: hojas + partículas en TODA la home (D-23) */}
       <div className="home-bg" aria-hidden="true" />
       <div className="home-particles" aria-hidden="true">

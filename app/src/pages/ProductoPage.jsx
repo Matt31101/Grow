@@ -8,7 +8,7 @@ import { findProductBySlug, relatedProducts, listCategories } from "../lib/produ
 import { productImages } from "../lib/placeholder"
 import { productArt } from "../lib/productArt"
 import { formatPrice } from "../lib/format"
-import { whatsappUrl } from "../lib/siteConfig"
+import { siteConfig, whatsappUrl } from "../lib/siteConfig"
 import { useDocumentTitle } from "../lib/useDocumentTitle"
 import "./ProductoPage.css"
 
@@ -121,13 +121,16 @@ export default function ProductoPage() {
           "@context": "https://schema.org",
           "@type": "Product",
           name: product.name,
+          url: `${siteConfig.siteUrl}/catalogo/${product.slug}`,
+          sku: product.id,
           brand: { "@type": "Brand", name: product.brand },
           description: product.description,
           image: images.slice(0, 3),
           offers: {
             "@type": "Offer",
             price: product.price,
-            priceCurrency: product.currency,
+            priceCurrency: product.currency || "UYU",
+            itemCondition: "https://schema.org/NewCondition",
             availability: isOut
               ? "https://schema.org/OutOfStock"
               : "https://schema.org/InStock",

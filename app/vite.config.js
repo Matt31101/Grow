@@ -2,10 +2,15 @@ import { copyFileSync, existsSync } from "node:fs"
 import { resolve } from "node:path"
 import { defineConfig, loadEnv } from "vite"
 import react from "@vitejs/plugin-react"
+import { products } from "./src/data/fallbackContent.js"
 
 const PUBLIC_PATHS = [
   { path: "/", priority: "1.0" },
   { path: "/catalogo", priority: "0.9" },
+  ...products.map((product) => ({
+    path: `/catalogo/${product.slug}`,
+    priority: "0.8",
+  })),
   { path: "/contacto", priority: "0.7" },
 ]
 
